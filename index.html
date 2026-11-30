@@ -840,6 +840,32 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "o-ser-querido",
+    origem: "CIRCUITO",
+    titulo: "O Ser Querido",
+    tituloOriginal: "El ser querido",
+    diretor: "Rodrigo Sorogoyen",
+    ano: 2026,
+    imagem: "imagens/o-ser-querido.jpg",
+    texto: `
+      <p>A gente consome arte por muitos motivos. Em determinadas ocasiões, todos falam de um filme que chegou com força no circuito. Um capítulo de novela que resolveu um grande conflito. O show na praia que os amigos vão juntos. A letra de uma música. A rima de um artista. O quadro. A escultura. A serie. Em algumas dessas ocasiões, a gente estreita relações. Retoma afetos. Suaviza algum desentendimento. Cria memória. A arte, como justificativa ou pano de fundo, pode ser ponte de travessia para o convívio. Ou ainda numa pegada mais íntima, movimentar a arquitetura interna, mudar nossos móveis pesados de lugar.</p>
+
+      <p>Mas não posso deixar de observar que há algo bastante perverso em receber uma oportunidade profissional de alguém que também tem uma dívida afetiva com você. Em <em>El ser querido</em>, Rodrigo Sorogoyen coloca Esteban Martínez, um diretor de cinema consagrado, diante da filha Emilia, uma atriz cuja carreira não conseguiu encontrar o rumo esperado. Depois de treze anos afastados, ele lhe oferece o papel principal de seu novo filme. O convite pode parecer uma tentativa de aproximação, mas carrega uma ambiguidade difícil de ignorar: Esteban tem condições de oferecer à filha aquilo que ela procura profissionalmente, embora tenha sido incapaz de ocupar o lugar que poderia na vida dela.</p>
+
+      <p>Existe uma camada adicional nessa estrutura: a história que Esteban está filmando se passa no Saara ocupado pela Espanha durante os anos 1930. O contexto histórico não aparece isolado da trama familiar. O próprio Sorogoyen relaciona o abandono vivido por Emilia à história de abandono do Saara pela Espanha. É uma aproximação que amplia o campo do filme, mas também introduz uma questão delicada: uma experiência histórica de violência e dominação pode ser mobilizada como espelho de uma relação familiar marcada pela ausência?</p>
+
+      <p>Acredito que essa escolha seja uma das mais arriscadas da narrativa. O cinema dentro do cinema, observando o próprio processo de realização sem transformar o assunto numa declaração de amor à profissão. Bem longe disso, inclusive. Mas a arte como oportunidade de conexão. Como possibilidade de convívio: um diretor diante de uma atriz, um pai diante de uma filha. Uma possibilidade que não funciona porque há distância demais, feridas demais, sentimentos demais para administrar. Não há tempo para marinar as contradições.</p>
+
+      <p>Esteban é um homem cuja autoridade parece naturalizada dentro e fora do set. Seu prestígio profissional, a experiência acumulada e a capacidade de determinar o funcionamento de tudo fazem dele uma figura que dificilmente precisa justificar suas decisões. Sua presença altera as relações ao redor e estabelece uma hierarquia profissional, afinal é o diretor, mas não é um homem agradável. Por mais que Bardem trabalhe a dinâmica intempestiva, exponha o silêncio, tente conexão com os atores, há nele muito ego e pouca humildade. Ele não sabe se desculpar. Há momentos em que pedir perdão resolveria tempestades. Mas parece não ser uma opção. É uma excelente performance, construída com muito entendimento sobre o alcance desse homem, mas no fim das contas, utilizando todo o meu potencial de juiz, ele é insuportável.</p>
+
+      <p>Victoria Luengo, por outro lado, consegue elasticidade para aproveitar a oportunidade profissional, ao mesmo tempo que investiga quem foi esse pai que ela nunca teve acesso É um trabalho de contenção que torna as tensões mais interessantes justamente porque nem tudo é palavra. Emilia não chega ao reencontro como alguém simplesmente interessado em recuperar o afeto paterno. Existe também uma carreira estagnada, a necessidade de ser reconhecida como atriz e a dificuldade de ofertas. O trabalho passa a funcionar como uma espécie de negociação pessoal e profissional.</p>
+
+      <p>A promessa de reconciliação que o filme insinua talvez não se cumpra. Há arranhões demais, insolúveis, arrisco. Mas há essa sensação de que ela talvez consiga alcançar a compreensão de que agora há o diretor, o pai e o homem.</p>
+
+      <p>Em cartaz.</p>
+    `
+  },
+  {
     id: "maca-podre",
     origem: "STREAMING",
     titulo: "Maçã Podre",
@@ -1049,6 +1075,8 @@ const filmes = [
 
   {
     id: "camisas-negras",
+    arquivado: true,
+    ordemArquivo: -4,
     origem: "CIRCUITO",
     titulo: "Camisas Negras",
     diretor: "Jefferson Mello",
@@ -1527,7 +1555,7 @@ if (opcaoCurta) {
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa", "vicentina-pede-desculpas", "peixe-abissal"];
+  const idsSelecionados = ["camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa", "vicentina-pede-desculpas"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
@@ -1642,7 +1670,7 @@ function cardFilme(filme){
       <div class="filme-info">
         <p class="origem-filme">${filme.origem}</p>
         <h3>${filme.titulo}</h3>
-        <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.id !== "maca-podre" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
+        <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.id !== "maca-podre" && filme.id !== "o-ser-querido" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
         <span class="ler-critica">LER →</span>
       </div>
     </a>
