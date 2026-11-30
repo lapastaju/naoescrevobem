@@ -836,6 +836,34 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "maca-podre",
+    origem: "STREAMING",
+    titulo: "Maçã Podre",
+    tituloOriginal: "Bad Apples",
+    diretor: "Jonatan Etzler",
+    ano: 2025,
+    imagem: "imagens/maca-podre-bad-apples.jpg",
+    texto: `
+      <p>Maria é uma professora sem muito jogo de cintura com as suas crianças, insegura quando precisa do confronto e terrivelmente exausta. Em <em>Bad Apples</em>, de Jonatan Etzler, ela se encontra diante de Danny, um aluno complicado que agride os colegas e compromete o trabalho de toda a turma. A instituição, por sua vez, não oferece amparo: ela não é ouvida pela direção, é cobrada como se tivesse que dar conta sozinha do comportamento do menino. Seu profissionalismo é colocado à prova diante da expectativa de que consiga controlar uma situação em que não encontra ferramentas pedagógicas. Até que.</p>
+
+      <p>Fora da escola, um encontro com Danny culmina numa situação que Maria não consegue controlar. Quando percebe o que fez, a professora já está comprometida demais para simplesmente voltar atrás. E o filme entra num terreno delicado, onde o humor ácido vai se apropriando da narrativa. Se a parte inicial é muito bem encenada, sublinhando os traços da personalidade das personagens, uma vez estabelecida o conflito, o filme fragiliza essa condução. Maria não consegue lidar com o enfrentamento. Nem nos momentos que exigem dela posicionamento e firmeza, nada do que aconteceu parece surtir efeito prático nas suas relações.</p>
+
+      <p>Quando Danny sai de cena, os outros alunos conseguem acompanhar as atividades, Maria recupera a confiança e a diretora finalmente parece satisfeita. Mas Danny não é apenas uma peça inconveniente dentro de uma sala de aula. Sua dificuldade de aprendizagem e a relação problemática com o pai acrescentam outras camadas à sua agressividade. A escola não consegue acolhê-lo, a família não consegue enxergá-lo e Maria, apesar das tentativas iniciais de aproximação, também chega ao limite.</p>
+
+      <p><strong>À PARTIR DAQUI, HÁ SPOILER.</strong></p>
+
+      <p>A ironia mais desconcertante aparece quando o próprio cativeiro acaba oferecendo a Danny uma atenção que ele não recebia no ambiente escolar. Maria o alimenta, cuida de suas necessidades e passa a dedicar tempo individual ao seu aprendizado. Há uma inversão bastante perturbadora nessa relação: a professora se torna responsável por uma situação criminosa, mas também oferece ao menino algumas das condições que deveriam existir dentro de uma estrutura educacional regular. Isso não torna o confinamento menos violento.</p>
+
+      <p>Saoirse Ronan encontra uma mistura interessante de insegurança, irritação e desespero. Não existe nela a autoridade de alguém que sabe exatamente como conduzir uma turma. Maria parece estar improvisando o tempo inteiro, tentando não perder o controle da vida profissional que já não consegue administrar. Eddie Waller também merece atenção. Danny é violento, insuportável e difícil de administrar, mas há construção. Existe raiva em seu comportamento, mas também uma necessidade de atenção que aparece quando a relação com Maria muda de natureza. Leva tempo para que a gente consiga acessá-lo.</p>
+
+      <p>A entrada de Pauline nessa dinâmica acrescenta outro aspecto à história. Nia Brown, espetacular, sustenta a dimensão satírica da personagem. Sua relação com Maria, antes marcada pela admiração e pela busca de reconhecimento, passa a envolver chantagem e manipulação. É uma mudança interessante porque tira o controle da situação das mãos da professora. Foi onde tive a sensação nítida de que era preciso reconsiderar o realismo que até então eu havia comprado. Algumas situações dependem de uma suspensão de descrença considerável, e a reta final concentra conflitos éticos que parecem redefinir radicalmente Maria.</p>
+
+      <p>Ainda assim, gosto do risco assumido por Etzler e, sobretudo, da maneira como Ronan sustenta a construção de Maria. Há momentos em que conseguimos compreender seu desespero e até rir das tentativas de manter tudo sob controle. Logo depois, lembramos que existe uma criança presa no porão.</p>
+
+      <p>Para aluguel ou compra digital.</p>
+    `
+  },
+  {
     id: "o-afinador-tuner",
     origem: "STREAMING",
     titulo: "O Afinador",
@@ -1033,6 +1061,8 @@ const filmes = [
 
   {
     id: "como-tu-me-ves",
+    arquivado: true,
+    ordemArquivo: -3,
     origem: "FESTIVAL",
     titulo: "Como tú me ves",
     diretor: "M Sin Título",
@@ -1493,7 +1523,7 @@ if (opcaoCurta) {
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa", "vicentina-pede-desculpas", "peixe-abissal", "privadas-de-suas-vidas"];
+  const idsSelecionados = ["como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa", "vicentina-pede-desculpas", "peixe-abissal"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
@@ -1608,7 +1638,7 @@ function cardFilme(filme){
       <div class="filme-info">
         <p class="origem-filme">${filme.origem}</p>
         <h3>${filme.titulo}</h3>
-        <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
+        <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.id !== "maca-podre" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
         <span class="ler-critica">LER →</span>
       </div>
     </a>
