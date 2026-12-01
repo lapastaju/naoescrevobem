@@ -132,6 +132,23 @@ main{max-width:1200px;margin:auto;padding:45px 30px 70px}
 @media(max-width:800px){#inicio .arquivo-previa-lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#inicio .arquivo-previa-item span{font-size:.52rem}}
 @media(max-width:480px){#inicio .arquivo-previa-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
+/* RECÉM-PUBLICADOS — mesma largura e alinhamento de EM DESTAQUE */
+#inicio .recem-publicados{width:100%;max-width:none;margin:0 0 58px;padding:0}
+#inicio .recem-publicados .titulo-pagina{margin-bottom:28px}
+#inicio .recem-publicados-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 28px;width:100%;margin:0}
+#inicio .recem-publicado-item{display:block;width:100%;min-width:0;text-align:left;text-decoration:none}
+#inicio .recem-publicado-imagem{position:relative;width:100%;overflow:hidden;background:#050505;border:1px solid var(--yellow);box-sizing:border-box}
+#inicio .recem-publicado-item img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#050505;filter:grayscale(100%);opacity:.9;transition:filter .35s ease,opacity .35s ease}
+#inicio .recem-publicado-item:hover img{filter:grayscale(0%);opacity:1}
+#inicio .recem-publicado-origem{position:absolute;top:0;right:0;bottom:auto;left:auto;display:block;padding:7px 10px;background:rgba(0,0,0,.86);border-left:2px solid var(--yellow);border-bottom:1px solid rgba(242,207,0,.55);color:var(--white);font-family:"Courier New",monospace;font-size:.64rem;font-weight:400;letter-spacing:1.1px;line-height:1;text-align:right;text-transform:uppercase}
+#inicio .recem-publicado-legenda{display:flex;justify-content:flex-start;align-items:baseline;gap:5px;margin-top:8px;width:100%;white-space:nowrap;overflow:hidden}
+#inicio .recem-publicado-titulo{display:inline;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--yellow);font-family:Arial,sans-serif;font-size:.76rem;font-weight:700;line-height:1.3}
+#inicio .recem-publicado-diretor,#inicio .recem-publicado-ano{display:inline;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--white);font-family:"Courier New",monospace;font-size:.62rem;font-weight:400;line-height:1.3}
+#inicio .recem-publicado-separador{flex:0 0 auto;color:var(--yellow);font-family:"Courier New",monospace;font-size:.62rem}
+#inicio .recem-publicado-item:hover .recem-publicado-titulo{color:var(--yellow)}
+@media(max-width:800px){#inicio .recem-publicados{margin-bottom:48px}#inicio .recem-publicados-lista{width:100%;gap:22px 18px}}
+@media(max-width:480px){#inicio .recem-publicados-lista{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:18px 12px}#inicio .recem-publicado-origem{font-size:.56rem;padding:6px 7px}#inicio .recem-publicado-legenda{gap:3px;margin-top:6px}#inicio .recem-publicado-titulo{font-size:.62rem}#inicio .recem-publicado-diretor,#inicio .recem-publicado-ano,#inicio .recem-publicado-separador{font-size:.52rem}}
+
 footer{
   border-top:2px solid var(--yellow);
   padding:30px;
@@ -580,7 +597,6 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
   }
   .menu-faixa::-webkit-scrollbar{display:none}
   .menu-faixa nav{
-    display:block !important;
     width:max-content !important;
     min-width:0 !important;
     max-width:none !important;
@@ -588,7 +604,6 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     padding:0 14px !important;
   }
   .menu-faixa .menu-principal{
-    display:flex !important;
     width:max-content !important;
     min-width:760px !important;
     flex-wrap:nowrap !important;
@@ -596,9 +611,8 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 }
 </style>
 
-
 <style id="espacamento-itens-menu-celular">
-@media (max-width:800px){
+@media(max-width:800px){
   .menu-faixa .menu-principal{
     gap:24px !important;
     min-width:max-content !important;
@@ -617,6 +631,161 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     flex:0 0 205px !important;
     margin-left:0 !important;
   }
+}
+</style>
+
+
+<style id="bordas-brancas-hover-amarelo">
+/* RECÉM-PUBLICADOS: moldura branca que muda para amarelo ao passar o cursor */
+#inicio .recem-publicado-imagem{
+  border:1px solid var(--white);
+  box-sizing:border-box;
+  transition:border-color .25s ease;
+}
+#inicio .recem-publicado-item:hover .recem-publicado-imagem{
+  border-color:var(--yellow);
+}
+/* EM DESTAQUE: a moldura envolve a cartela inteira, inclusive as informações */
+#inicio-grid .filme-card{
+  border:1px solid var(--white);
+  box-sizing:border-box;
+  transition:border-color .25s ease, transform .2s ease;
+}
+#inicio-grid .filme-card:hover{
+  border-color:var(--yellow);
+}
+#inicio-grid .filme-card img{
+  border:0;
+}
+</style>
+
+
+<style id="transicao-suave-foto-informacoes-em-destaque">
+/* A transição fica inteiramente dentro da metade da fotografia,
+   sem invadir ou encobrir o painel de informações. */
+#inicio-grid .filme-card{
+  position:relative;
+}
+#inicio-grid .filme-card::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;
+  bottom:0;
+  right:50%;
+  width:44px;
+  pointer-events:none;
+  background:linear-gradient(
+    90deg,
+    rgba(17,17,17,0) 0%,
+    rgba(17,17,17,.24) 42%,
+    var(--panel) 100%
+  );
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+</style>
+
+<style id="credito-sobre-foto-recem-publicados">
+#inicio .recem-publicado-imagem{position:relative}
+#inicio .recem-publicado-legenda{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:3;
+  display:flex;
+  align-items:baseline;
+  gap:5px;
+  width:100%;
+  margin:0;
+  padding:6px 10px 5px;
+  box-sizing:border-box;
+  white-space:nowrap;
+  overflow:hidden;
+  background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.68));
+  border-top:1px solid rgba(255,255,255,.35);
+}
+#inicio .recem-publicado-titulo{
+  display:inline;
+  flex:0 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--yellow);
+  font-family:Arial,sans-serif;
+  font-size:.76rem;
+  font-weight:700;
+  line-height:1.2;
+}
+#inicio .recem-publicado-diretor,
+#inicio .recem-publicado-ano{
+  display:inline;
+  flex:0 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--white);
+  font-family:"Courier New",monospace;
+  font-size:.7rem;
+  font-weight:400;
+  line-height:1.2;
+}
+#inicio .recem-publicado-separador{
+  flex:0 0 auto;
+  color:var(--yellow);
+  font-family:"Courier New",monospace;
+  font-size:.62rem;
+}
+@media(max-width:480px){
+  #inicio .recem-publicado-legenda{gap:3px;padding:6px 6px 5px}
+  #inicio .recem-publicado-titulo{font-size:.58rem}
+  #inicio .recem-publicado-diretor,
+  #inicio .recem-publicado-ano{font-size:.55rem}
+  #inicio .recem-publicado-separador{font-size:.48rem}
+}
+</style>
+
+<style id="etiquetas-origem-em-destaque">
+/* Etiqueta de origem no canto superior direito da fotografia, no padrão de RECÉM-PUBLICADOS */
+#inicio-grid .destaque-foto{
+  position:static;
+  min-width:0;
+  min-height:195px;
+  height:100%;
+  overflow:visible;
+}
+#inicio-grid .destaque-foto img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:195px;
+  object-fit:cover;
+}
+#inicio-grid .filme-card{
+  position:relative;
+}
+#inicio-grid .destaque-origem{
+  position:absolute;
+  top:0;
+  right:0;
+  z-index:5;
+  display:block;
+  padding:7px 10px;
+  background:rgba(0,0,0,.86);
+  border-left:2px solid var(--yellow);
+  border-bottom:1px solid rgba(242,207,0,.55);
+  color:var(--white);
+  font-family:"Courier New",monospace;
+  font-size:.64rem;
+  font-weight:400;
+  letter-spacing:1.1px;
+  line-height:1;
+  text-align:right;
+  text-transform:uppercase;
+}
+@media(max-width:800px){
+  #inicio-grid .destaque-origem{font-size:.56rem;padding:6px 7px}
 }
 </style>
 
@@ -669,6 +838,11 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 <main>
 
 <section id="inicio" class="pagina ativa">
+  <section class="recem-publicados" aria-label="Seis filmes recém-publicados">
+    <h2 class="titulo-pagina">RECÉM-PUBLICADOS</h2>
+    <div id="recem-publicados-lista" class="recem-publicados-lista"></div>
+  </section>
+
   <h2 class="titulo-pagina">Em destaque</h2>
   <div id="inicio-grid" class="grid-filmes"></div>
 
@@ -958,7 +1132,7 @@ const filmes = [
   {
     id: "o-ser-querido",
     arquivado: true,
-    destaque: true,
+    destaque: false,
     origem: "CIRCUITO",
     titulo: "O Ser Querido",
     tituloOriginal: "El ser querido",
@@ -986,7 +1160,7 @@ const filmes = [
   {
     id: "maca-podre",
     arquivado: true,
-    destaque: true,
+    destaque: false,
     origem: "STREAMING",
     titulo: "Maçã Podre",
     tituloOriginal: "Bad Apples",
@@ -1016,7 +1190,7 @@ const filmes = [
   {
     id: "o-afinador-tuner",
     arquivado: true,
-    destaque: true,
+    destaque: false,
     origem: "STREAMING",
     titulo: "O Afinador",
     tituloOriginal: "Tuner",
@@ -1040,7 +1214,7 @@ const filmes = [
   {
     id: "retratos-da-varzea",
     arquivado: true,
-    destaque: true,
+    destaque: false,
     origem: "CIRCUITO",
     titulo: "Retratos da Várzea",
     diretor: "Lucas Campolina",
@@ -1114,7 +1288,7 @@ const filmes = [
   {
     id: "yellow-cake",
     arquivado: true,
-    destaque: true,
+    destaque: false,
     origem: "CIRCUITO",
     titulo: "Yellow Cake",
     diretor: "Tiago Melo",
@@ -1311,7 +1485,7 @@ const filmes = [
   {
     id: "feito-pipa",
     arquivado: true,
-    destaque: false,
+    destaque: true,
 
     ordemArquivo: 0.25,
     origem: "CIRCUITO",
@@ -1329,7 +1503,7 @@ const filmes = [
   {
     id: "vicentina-pede-desculpas",
     arquivado: true,
-    destaque: false,
+    destaque: true,
 
     ordemArquivo: 0.5,
     origem: "CIRCUITO",
@@ -1351,7 +1525,7 @@ const filmes = [
   {
     id: "peixe-abissal",
     arquivado: true,
-    destaque: false,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Peixe Abissal",
     diretor: "Rafael Saar",
@@ -1480,7 +1654,7 @@ const filmes = [
   {
     id: "covarde",
     arquivado: true,
-    destaque: false,
+    destaque: true,
 
     ordemArquivo: 5,
     origem: "FESTIVAL",
@@ -1576,7 +1750,7 @@ const filmes = [
   {
     id: "la-bola-negra",
     arquivado: true,
-    destaque: false,
+    destaque: true,
 
     ordemArquivo: 9,
     origem: "FESTIVAL",
@@ -1734,6 +1908,27 @@ if (opcaoCurta) {
   }
 }
 
+function montarRecemPublicados(){
+  const recentes = filmes.filter(filme => filme.arquivado === true).slice(0, 6);
+  const container = document.getElementById("recem-publicados-lista");
+  if(!container) return;
+  container.innerHTML = recentes.map(filme => `
+    <a class="recem-publicado-item" href="?filme=${filme.id}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; abrirCritica('${filme.id}'); return false;">
+      <div class="recem-publicado-imagem">
+        <img src="${filme.imagem}" alt="${filme.titulo}" loading="lazy">
+        <span class="recem-publicado-origem">${filme.origem || "PUBLICAÇÃO"}</span>
+        <div class="recem-publicado-legenda">
+          <span class="recem-publicado-titulo">${filme.titulo}</span>
+          <span class="recem-publicado-separador">|</span>
+          <span class="recem-publicado-diretor">${filme.diretor || ""}</span>
+          <span class="recem-publicado-separador">|</span>
+          <span class="recem-publicado-ano">${filme.ano || ""}</span>
+        </div>
+      </div>
+    </a>
+  `).join("");
+}
+
 function montarArquivoPrevia(){
   const idsSelecionados = ["verao-da-lata", "camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa"];
   const selecionados = idsSelecionados
@@ -1846,9 +2041,11 @@ let filmeAtualId = null;
 function cardFilme(filme){
   return `
     <a class="filme-card" href="?filme=${filme.id}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; abrirCritica('${filme.id}'); return false;">
-      <img src="${filme.imagem}" alt="${filme.titulo}">
+      <div class="destaque-foto">
+        <img src="${filme.imagem}" alt="${filme.titulo}">
+        <span class="destaque-origem">${filme.origem || "PUBLICAÇÃO"}</span>
+      </div>
       <div class="filme-info">
-        <p class="origem-filme">${filme.origem}</p>
         <h3>${filme.titulo}</h3>
         <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.id !== "maca-podre" && filme.id !== "o-ser-querido" && filme.id !== "minotauro" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
         <span class="ler-critica">LER →</span>
@@ -1858,9 +2055,21 @@ function cardFilme(filme){
 }
 
 function montarInicio(){
-  // Sempre pega os 10 filmes mais recentes da lista.
+  // Seleção e ordem editorial definidas manualmente para EM DESTAQUE.
+  const ordemDestaques = [
+    "la-bola-negra",
+    "vicentina-pede-desculpas",
+    "leviticus-ritual-de-sangue",
+    "no-passo-da-cobra",
+    "uma-em-mil",
+    "feito-pipa",
+    "covarde",
+    "peixe-abissal",
+    "tudo-pode-ser-visto",
+    "minotauro"
+  ];
   document.getElementById("inicio-grid").innerHTML =
-    filmes.filter(filme => filme.destaque === true).slice(0, 10).map(cardFilme).join("");
+    ordemDestaques.map(id => filmes.find(filme => filme.id === id)).filter(Boolean).map(cardFilme).join("");
 }
 
 function acionarDestaque(event){
@@ -2382,11 +2591,24 @@ history.pushState = function(){
 window.addEventListener("popstate", registrarVisualizacaoInterna);
 
 montarInicio();
+montarRecemPublicados();
 montarArquivoPrevia();
 montarArquivo();
 montarListas();
 carregarPeloEndereco();
 
 </script>
+
+<style id="ajuste-espacamento-menu-destaque">
+/* Desktop: aproxima DESTAQUE de LISTAS para igualar o ritmo dos demais itens.
+   No celular, preserva a faixa horizontal deslizante e seu espaçamento já aprovado. */
+@media (min-width:801px){
+  .menu-principal > .menu-destaque{
+    padding-left:17px !important;
+    padding-right:2px !important;
+  }
+}
+</style>
+
 </body>
 </html>
