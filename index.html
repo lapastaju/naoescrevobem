@@ -99,6 +99,9 @@ main{max-width:1200px;margin:auto;padding:45px 30px 70px}
 .arquivo-item h3{color:var(--yellow);font-family:Arial,sans-serif;font-size:1.3rem}
 .arquivo-item p{font-family:"Courier New",monospace;font-size:.8rem}
 .seta{color:var(--yellow);font-size:2rem;font-family:Arial,sans-serif}
+.arquivo-carregar-mais{text-align:center;padding:30px 0 8px}
+.arquivo-carregar-mais .botao{background:transparent;font-size:.78rem;letter-spacing:.5px}
+.arquivo-carregar-mais .botao:hover{background:var(--yellow);color:#000}
 
 .sobre-imagem{width:100%;max-height:420px;object-fit:cover;filter:grayscale(100%);margin:20px 0 35px}
 .sobre-texto{max-width:800px;margin:auto;border-left:5px solid var(--yellow);padding-left:30px;font-size:1.2rem}
@@ -451,6 +454,24 @@ header{
   -webkit-text-stroke:.25px currentColor;
 }
 
+
+/* Busca global na faixa amarela: campo próprio, sem alterar a tipografia do menu. */
+.menu-faixa .menu-principal{position:relative}
+.busca-global-wrap{position:relative;display:flex;align-items:center;gap:7px;flex:0 1 225px;min-width:155px;margin-left:18px;padding:5px 9px;border:1px solid rgba(0,0,0,.55);background:rgba(255,255,255,.12)}
+.busca-global-icone{font-family:Arial,sans-serif;font-size:24px;line-height:1;color:#070707}
+.busca-global-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#070707;font-family:Arial,sans-serif;font-size:.78rem;padding:4px 0}
+.busca-global-wrap input::placeholder{color:#28200a;opacity:.8}
+.busca-global-resultados{display:none;position:absolute;top:calc(100% + 2px);left:auto;right:0;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;max-height:65vh;overflow-y:auto;overflow-x:hidden;background:#101010;border:1px solid var(--yellow);box-shadow:0 10px 28px rgba(0,0,0,.55);z-index:1000;text-align:left}
+.busca-global-resultados.aberto{display:block}
+.busca-global-item{display:block;padding:10px 15px;margin:2px 0;border-bottom:1px solid #292929;color:var(--white);text-decoration:none;cursor:pointer;white-space:normal;overflow-wrap:anywhere;word-break:normal;min-width:0;box-sizing:border-box}
+.busca-global-item:hover,.busca-global-item:focus{background:#242424}
+.busca-global-item:hover strong,.busca-global-item:focus strong{color:var(--yellow)}
+.busca-global-item strong{display:block;max-width:100%;color:var(--white);font-family:Arial,sans-serif;font-size:1.15rem;font-weight:700;line-height:1.35;letter-spacing:normal;text-transform:none;margin:0;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.busca-global-item small{display:block;color:#d0d0d0;font-family:Arial,sans-serif;font-size:.76rem;line-height:1.5}
+.busca-global-tipo{color:#aaa;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.busca-global-vazio{padding:14px;color:#ddd;font-family:Arial,sans-serif;font-size:.82rem}
+@media(max-width:800px){.menu-faixa{overflow:visible}.menu-faixa nav{min-width:0;width:max-content;max-width:none;padding:0 14px}.menu-faixa .menu-principal{width:max-content;min-width:760px;gap:0}.busca-global-wrap{flex-basis:205px;margin-left:14px}.busca-global-resultados{position:absolute;top:calc(100% + 2px);left:auto;right:0;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:60vh;overflow-x:hidden}}
+
 </style>
   <meta name="disfora-site-verification" content="bfd05613769b1341d60fe7afbf3e0fde">
   <script src="https://disfora.com/public/disfora.js" async></script>
@@ -574,12 +595,17 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
             <a href="?categoria=CURTA" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('CURTA'); return false;">CURTA</a>
           </div>
         </div>
-        <a href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;" id="menu-arquivo">ARQUIVO</a>
         <a href="#listas" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('listas'); return false;" id="menu-listas">LISTAS</a>
         <a href="#minimos-obvios" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('minimos-obvios'); return false;" id="menu-minimos-obvios">MÍNIMOS ÓBVIOS</a>
         <a href="#midia-fisica" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('midia-fisica'); return false;" id="menu-midia-fisica">MÍDIA FÍSICA</a>
         <a href="#nostalgia" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('nostalgia'); return false;" id="menu-nostalgia">NOSTALGIA</a>
+        <a href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;" id="menu-arquivo">ARQUIVO</a>
         <a href="#sobre" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('sobre'); return false;" id="menu-sobre">SOBRE</a>
+        <div class="busca-global-wrap">
+          <span class="busca-global-icone" aria-hidden="true">⌕</span>
+          <input type="search" id="busca-global" placeholder="Buscar em todo o site..." autocomplete="off" aria-label="Buscar em todo o site" oninput="buscarEmTodoSite()" onkeydown="if(event.key==='Escape')fecharBuscaGlobal()">
+          <div id="busca-global-resultados" class="busca-global-resultados" role="status" aria-live="polite"></div>
+        </div>
       </div>
     </nav>
   </div>
@@ -824,7 +850,9 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
    TODOS OS FILMES SÃO CADASTRADOS SOMENTE AQUI.
 
    Para adicionar um novo filme, copie um bloco inteiro e
-   altere: id, titulo, diretor, ano, imagem e texto.
+   altere: id, titulo, diretor, ano, arquivoAno, imagem e texto.
+   arquivoAno é o ano em que você viu/publicou o filme no site:
+   use 2027 para novas publicações de 2027 (não o ano de produção).
 
    O site organiza automaticamente:
    - INÍCIO: os 6 filmes mais recentes
@@ -841,6 +869,8 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 const filmes = [
   {
     id: "minotauro",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Minotauro",
     tituloOriginal: "Minotaur",
@@ -872,6 +902,8 @@ const filmes = [
 
   {
     id: "o-ser-querido",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "O Ser Querido",
     tituloOriginal: "El ser querido",
@@ -898,6 +930,8 @@ const filmes = [
   },
   {
     id: "maca-podre",
+    arquivado: true,
+    destaque: true,
     origem: "STREAMING",
     titulo: "Maçã Podre",
     tituloOriginal: "Bad Apples",
@@ -926,6 +960,8 @@ const filmes = [
   },
   {
     id: "o-afinador-tuner",
+    arquivado: true,
+    destaque: true,
     origem: "STREAMING",
     titulo: "O Afinador",
     tituloOriginal: "Tuner",
@@ -948,6 +984,8 @@ const filmes = [
   },
   {
     id: "retratos-da-varzea",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Retratos da Várzea",
     diretor: "Lucas Campolina",
@@ -970,6 +1008,8 @@ const filmes = [
 
   {
     id: "no-passo-da-cobra",
+    arquivado: true,
+    destaque: true,
     origem: "STREAMING",
     titulo: "No Passo da Cobra",
     diretor: "Estêvão Ciavatta",
@@ -992,6 +1032,8 @@ const filmes = [
   },
   {
     id: "leviticus-ritual-de-sangue",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Leviticus: Ritual de Sangue",
     tituloOriginalCritica: "Leviticus",
@@ -1016,6 +1058,8 @@ const filmes = [
   },
   {
     id: "yellow-cake",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Yellow Cake",
     diretor: "Tiago Melo",
@@ -1040,6 +1084,8 @@ const filmes = [
 
   {
     id: "uma-em-mil",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Uma em Mil",
     diretor: "Jonatas Rubert e Tiago Rubert",
@@ -1064,6 +1110,8 @@ const filmes = [
   },
   {
     id: "tudo-pode-ser-visto",
+    arquivado: true,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "Tudo Pode Ser Visto",
     tituloOriginal: "You Can See Everything",
@@ -1085,6 +1133,8 @@ const filmes = [
   {
     id: "verao-da-lata",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: -5,
     origem: "CIRCUITO",
     titulo: "Verão da Lata",
@@ -1109,6 +1159,8 @@ const filmes = [
   {
     id: "camisas-negras",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: -4,
     origem: "CIRCUITO",
     titulo: "Camisas Negras",
@@ -1127,6 +1179,8 @@ const filmes = [
   {
     id: "como-tu-me-ves",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: -3,
     origem: "FESTIVAL",
     titulo: "Como tú me ves",
@@ -1152,6 +1206,8 @@ const filmes = [
   {
     id: "josephine-fragmentos-de-um-crime",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: -2,
     origem: "CIRCUITO",
     titulo: "Josephine: Fragmentos de um Crime",
@@ -1176,6 +1232,8 @@ const filmes = [
   {
     id: "jim-queen",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: -1,
     origem: "CIRCUITO",
     titulo: "Jim Queen",
@@ -1198,6 +1256,8 @@ const filmes = [
   {
     id: "feito-pipa",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 0.25,
     origem: "CIRCUITO",
     titulo: "Feito Pipa",
@@ -1214,6 +1274,8 @@ const filmes = [
   {
     id: "vicentina-pede-desculpas",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 0.5,
     origem: "CIRCUITO",
     titulo: "Vicentina Pede Desculpas",
@@ -1233,11 +1295,13 @@ const filmes = [
 
   {
     id: "peixe-abissal",
+    arquivado: true,
+    destaque: false,
     origem: "CIRCUITO",
     titulo: "Peixe Abissal",
     diretor: "Rafael Saar",
     ano: 2023,
-    arquivado: true,
+
     ordemArquivo: 1,
     arquivoAno: 2026,
     imagem: "peixe-abissal.jpg",
@@ -1253,6 +1317,8 @@ const filmes = [
   {
     id: "privadas-de-suas-vidas",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 1,
     origem: "FESTIVAL",
     titulo: "Privadas de Suas Vidas",
@@ -1279,6 +1345,8 @@ const filmes = [
   {
     id: "a-margem-do-rio",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 2,
     origem: "FESTIVAL",
     titulo: "A Margem do Rio",
@@ -1305,7 +1373,9 @@ const filmes = [
 
   {
     id: "sabes-de-mim-agora-esqueca",
-        arquivado: true,
+    arquivado: true,
+    destaque: false,
+
     ordemArquivo: 3,
     origem: "FESTIVAL",
     titulo: "Sabes de Mim, Agora Esqueça",
@@ -1328,6 +1398,8 @@ const filmes = [
   {
     id: "pequenas-tragedias",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 4,
     origem: "FESTIVAL",
     titulo: "Pequenas Tragédias",
@@ -1353,6 +1425,8 @@ const filmes = [
   {
     id: "covarde",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 5,
     origem: "FESTIVAL",
     titulo: "Covarde",
@@ -1377,6 +1451,8 @@ const filmes = [
   {
     id: "eu-vou-ter-saudades-de-voce",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 6,
     origem: "FESTIVAL",
     titulo: "Eu Vou Ter Saudades de Você",
@@ -1399,6 +1475,8 @@ const filmes = [
   {
     id: "primetime",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 7,
     origem: "FESTIVAL",
     titulo: "Primetime",
@@ -1422,6 +1500,8 @@ const filmes = [
   {
     id: "predators",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 8,
     origem: "STREAMING",
     titulo: "Predators",
@@ -1441,6 +1521,8 @@ const filmes = [
   {
     id: "la-bola-negra",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 9,
     origem: "FESTIVAL",
     titulo: "La Bola Negra",
@@ -1463,6 +1545,8 @@ const filmes = [
   {
     id: "soy-mario",
     arquivado: true,
+    destaque: false,
+
     ordemArquivo: 10,
     origem: "FESTIVAL",
     titulo: "Soy Mario",
@@ -1486,6 +1570,8 @@ const filmes = [
   {
     id: "test",
     arquivado: true,
+    destaque: false,
+
     origem: "FESTIVAL",
     ordemArquivo: 11,
     titulo: "Test",
@@ -1509,6 +1595,8 @@ const filmes = [
   {
     id: "ana",
     arquivado: true,
+    destaque: false,
+
     origem: "CIRCUITO",
     ordemArquivo: 12,
     titulo: "Ana, en passant",
@@ -1532,6 +1620,8 @@ const filmes = [
   {
     id: "flesh",
     arquivado: true,
+    destaque: false,
+
     origem: "FESTIVAL",
     ordemArquivo: 14,
     titulo: "Flesh & Fuel",
@@ -1554,6 +1644,8 @@ const filmes = [
 {
     id: "fjord",
     arquivado: true,
+    destaque: false,
+
     origem: "FESTIVAL",
     ordemArquivo: 13,
     titulo: "Fjord",
@@ -1713,7 +1805,7 @@ function cardFilme(filme){
 function montarInicio(){
   // Sempre pega os 10 filmes mais recentes da lista.
   document.getElementById("inicio-grid").innerHTML =
-    filmes.filter(filme => filme.arquivado !== true).slice(0, 10).map(cardFilme).join("");
+    filmes.filter(filme => filme.destaque === true).slice(0, 10).map(cardFilme).join("");
 }
 
 function acionarDestaque(event){
@@ -1778,62 +1870,104 @@ function mostrarCategoria(origem, atualizarUrl = true){
 }
 
 
+let quantidadeArquivoVisivel = 30;
+let listaArquivoAtual = [];
+
+function renderizarArquivo(){
+  const container = document.getElementById("arquivo-lista");
+  if(!container) return;
+
+  if(listaArquivoAtual.length === 0){
+    container.innerHTML =
+      `<p class="subtitulo-pagina" style="margin-top:35px">Nenhum filme encontrado neste ano.</p>`;
+    return;
+  }
+
+  const exibidos = listaArquivoAtual.slice(0, quantidadeArquivoVisivel);
+  const restantes = listaArquivoAtual.length - exibidos.length;
+
+  container.innerHTML = `
+    <div class="arquivo-ano">
+      <h2>FILMES PUBLICADOS</h2>
+      ${exibidos.map(filme => `
+        <a class="arquivo-item" href="?filme=${filme.id}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; abrirCritica('${filme.id}'); return false;">
+          <img src="${filme.imagem}" alt="${filme.titulo}" loading="lazy">
+          <div>
+            <p class="origem-filme">${filme.origem || ""}</p>
+            <h3>${filme.titulo}</h3>
+            <p>${filme.id !== "tudo-pode-ser-visto" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
+          </div>
+          <span class="seta">→</span>
+        </a>
+      `).join("")}
+      ${restantes > 0 ? `
+        <div class="arquivo-carregar-mais">
+          <button type="button" class="botao" onclick="carregarMaisArquivo()">CARREGAR MAIS →</button>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function carregarMaisArquivo(){
+  quantidadeArquivoVisivel += 30;
+  renderizarArquivo();
+}
+
 function montarArquivo(anoSelecionado = null, termoBusca = null){
   const campo = document.getElementById("campo-busca");
   const termo = termoBusca !== null
     ? termoBusca.toLowerCase().trim()
     : (campo ? campo.value.toLowerCase().trim() : "");
 
-  // O arquivo mostra somente filmes que já saíram do EM DESTAQUE.
+  // O ano do Arquivo é o ano em que o filme foi visto/publicado no site,
+  // nunca o ano de produção. Os registros anteriores a esta regra pertencem a 2026.
+  const anoDePublicacao = filme => Number(filme.arquivoAno || 2026);
   const filmesArquivados = filmes
     .filter(f => f.arquivado === true)
-    .sort((a,b) => (a.ordemArquivo || 9999) - (b.ordemArquivo || 9999));
+    .map((filme, indice) => ({filme, indice}))
+    .sort((a, b) => {
+      const destaqueA = a.filme.destaque === true;
+      const destaqueB = b.filme.destaque === true;
 
-  const anosUnicos = [...new Set(filmesArquivados.map(f => f.arquivoAno || f.ano))].sort((a,b)=>b-a);
-  if(anoSelecionado === null || anoSelecionado === "Todos") anoSelecionado = anosUnicos[0] ?? "Todos";
+      if (destaqueA !== destaqueB) return destaqueA ? -1 : 1;
+      if (destaqueA && destaqueB) return a.indice - b.indice;
 
-  document.getElementById("anos").innerHTML =
-    anosUnicos.map(ano =>
-      `<button class="ano-btn ${anoSelecionado===ano?"ativo":""}" onclick="montarArquivo(${ano})">${ano}</button>`
+      // Flesh & Fuel permanece sempre no fim do Arquivo.
+      const finalA = a.filme.id === "flesh-fuel" || a.filme.id === "flesh" || a.filme.titulo === "Flesh & Fuel";
+      const finalB = b.filme.id === "flesh-fuel" || b.filme.id === "flesh" || b.filme.titulo === "Flesh & Fuel";
+      if (finalA !== finalB) return finalA ? 1 : -1;
+
+      const ordemA = Number.isFinite(Number(a.filme.ordemArquivo))
+        ? Number(a.filme.ordemArquivo) : a.indice;
+      const ordemB = Number.isFinite(Number(b.filme.ordemArquivo))
+        ? Number(b.filme.ordemArquivo) : b.indice;
+      return ordemA - ordemB || a.indice - b.indice;
+    })
+    .map(item => item.filme);
+
+  // Exibe somente anos que já tenham filmes publicados no site.
+  // Assim, 2027 só aparece quando o primeiro filme de 2027 for cadastrado.
+  const anosComConteudo = [...new Set(filmesArquivados.map(anoDePublicacao))].sort((a,b)=>b-a);
+  const anosDisponiveis = anosComConteudo;
+  const anoInicial = anosComConteudo[0] || 2026;
+  const anoAtivo = anoSelecionado !== null ? Number(anoSelecionado) : anoInicial;
+  const anos = document.getElementById("anos");
+  if (anos) {
+    anos.innerHTML = anosDisponiveis.map(ano =>
+      `<button type="button" class="ano-btn ${ano === anoAtivo ? "ativo" : ""}" onclick="montarArquivo(${ano})" aria-pressed="${ano === anoAtivo}">${ano}</button>`
     ).join("");
-
-  let lista = filmesArquivados.filter(filme => {
-    const correspondeAno = anoSelecionado === "Todos" || (filme.arquivoAno || filme.ano) === anoSelecionado;
-    const textoPesquisavel = `${filme.titulo} ${filme.diretor} ${filme.ano}`.toLowerCase();
-    const correspondeBusca = !termo || textoPesquisavel.includes(termo);
-    return correspondeAno && correspondeBusca;
-  });
-
-  const grupos = {};
-  lista.forEach(filme => {
-    const anoArquivo = filme.arquivoAno || filme.ano;
-    if(!grupos[anoArquivo]) grupos[anoArquivo] = [];
-    grupos[anoArquivo].push(filme);
-  });
-
-  if(lista.length === 0){
-    document.getElementById("arquivo-lista").innerHTML =
-      `<p class="subtitulo-pagina" style="margin-top:35px">Nenhum filme encontrado.</p>`;
-    return;
   }
 
-  document.getElementById("arquivo-lista").innerHTML =
-    Object.keys(grupos).sort((a,b)=>b-a).map(ano => `
-      <div class="arquivo-ano">
-        <h2>FILMES PUBLICADOS</h2>
-        ${grupos[ano].map(filme => `
-          <a class="arquivo-item" href="?filme=${filme.id}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; abrirCritica('${filme.id}'); return false;">
-            <img src="${filme.imagem}" alt="${filme.titulo}">
-            <div>
-              <p class="origem-filme">${filme.origem || ""}</p>
-              <h3>${filme.titulo}</h3>
-              <p>${filme.id !== "tudo-pode-ser-visto" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
-            </div>
-            <span class="seta">→</span>
-          </a>
-        `).join("")}
-      </div>
-    `).join("");
+  listaArquivoAtual = filmesArquivados.filter(filme => {
+    const pertenceAoAno = anoDePublicacao(filme) === anoAtivo;
+    const textoPesquisavel = `${filme.titulo} ${filme.diretor} ${filme.ano} ${filme.tituloOriginal || ""}`.toLowerCase();
+    return pertenceAoAno && (!termo || textoPesquisavel.includes(termo));
+  });
+
+  // Cada nova busca ou troca de ano começa novamente pelos primeiros 30 resultados.
+  quantidadeArquivoVisivel = 30;
+  renderizarArquivo();
 }
 
 function buscarFilmes(){
@@ -1845,6 +1979,23 @@ function buscarFilmes(){
   montarArquivo(anoSelecionado);
 }
 
+
+
+function textoSemHtml(html){const elemento=document.createElement("div");elemento.innerHTML=html||"";return (elemento.textContent||elemento.innerText||"").replace(/\s+/g," ").trim();}
+function fecharBuscaGlobal(){const painel=document.getElementById("busca-global-resultados");if(painel)painel.classList.remove("aberto");}
+function abrirResultadoBusca(tipo,id){fecharBuscaGlobal();const campo=document.getElementById("busca-global");if(campo)campo.blur();if(tipo==="FILME")abrirCritica(id);else if(tipo==="LISTA")abrirLista(id);else if(tipo==="MÍNIMOS ÓBVIOS")abrirMinimo(id);else if(tipo==="MÍDIA FÍSICA")abrirMidiaFisica(id);else if(tipo==="NOSTALGIA")abrirNostalgia(id);}
+function buscarEmTodoSite(){
+ const campo=document.getElementById("busca-global"),painel=document.getElementById("busca-global-resultados");if(!campo||!painel)return;
+ const termo=campo.value.trim().toLocaleLowerCase("pt-BR");if(termo.length<2){painel.innerHTML="";painel.classList.remove("aberto");return;}
+ const resultados=[];
+ filmes.forEach(f=>{const conteudo=`${f.titulo} ${f.tituloOriginal||""} ${f.diretor} ${f.ano} ${f.origem||""} ${textoSemHtml(f.texto)}`;if(conteudo.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"FILME",id:f.id,titulo:f.titulo,sub:`${f.origem||"ANOTAÇÃO"} · ${f.diretor} · ${f.ano}`,texto:textoSemHtml(f.texto).slice(0,190)});});
+ listas.forEach(l=>{const conteudo=`${l.etiqueta} ${l.titulo} ${l.subtitulo} ${(l.filmes||[]).map(f=>`${f.titulo} ${f.diretor}`).join(" ")}`;if(conteudo.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"LISTA",id:l.id,titulo:l.titulo,sub:l.etiqueta,texto:l.subtitulo||""});});
+ minimosObvios.forEach(m=>{const conteudo=`${m.titulo} ${m.destaque||""} ${textoSemHtml(m.texto)}`;if(conteudo.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"MÍNIMOS ÓBVIOS",id:m.id,titulo:m.titulo,sub:"MÍNIMOS ÓBVIOS",texto:(m.destaque||textoSemHtml(m.texto)).slice(0,190)});});
+ midiasFisicas.forEach(m=>{if(`${m.titulo} ${textoSemHtml(m.texto)}`.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"MÍDIA FÍSICA",id:m.id,titulo:m.titulo,sub:"MÍDIA FÍSICA",texto:textoSemHtml(m.texto).slice(0,190)});});
+ nostalgias.forEach(n=>{if(`${n.titulo} ${textoSemHtml(n.texto)}`.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"NOSTALGIA",id:n.id,titulo:n.titulo,sub:"NOSTALGIA",texto:textoSemHtml(n.texto).slice(0,190)});});
+ const items=resultados.slice(0,30);painel.innerHTML=items.length?items.map(r=>`<a class="busca-global-item" href="?${r.tipo==="FILME"?"filme":r.tipo==="LISTA"?"lista":r.tipo==="MÍNIMOS ÓBVIOS"?"minimo":r.tipo==="MÍDIA FÍSICA"?"midia":"nostalgia"}=${encodeURIComponent(r.id)}" aria-label="Abrir ${r.titulo}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;abrirResultadoBusca('${r.tipo}','${r.id}');return false;"><strong>${r.titulo}</strong></a>`).join(""):`<div class="busca-global-vazio">Nenhum resultado encontrado.</div>`;painel.classList.add("aberto");
+}
+document.addEventListener("click",function(event){const area=document.querySelector(".busca-global-wrap");if(area&&!area.contains(event.target))fecharBuscaGlobal();});
 
 const minimosObvios = [
 
