@@ -774,6 +774,50 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 }
 </style>
 
+<style id="legenda-recem-publicados-duas-linhas-celular">
+/* Somente celulares: título na primeira linha; diretor e ano na segunda.
+   Desktop e demais elementos permanecem inalterados. */
+@media(max-width:600px){
+  #inicio .recem-publicado-legenda{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:flex-start;
+    column-gap:4px;
+    row-gap:2px;
+    padding:6px 7px 5px;
+    white-space:nowrap;
+  }
+  #inicio .recem-publicado-titulo{
+    display:block;
+    flex:0 0 100%;
+    max-width:100%;
+    font-size:.66rem;
+    line-height:1.15;
+  }
+  #inicio .recem-publicado-separador:first-of-type{
+    display:none;
+  }
+  #inicio .recem-publicado-diretor{
+    display:block;
+    flex:0 1 auto;
+    max-width:calc(100% - 42px);
+    font-size:.57rem;
+    line-height:1.15;
+  }
+  #inicio .recem-publicado-ano{
+    display:block;
+    flex:0 0 auto;
+    font-size:.57rem;
+    line-height:1.15;
+  }
+  #inicio .recem-publicado-separador{
+    font-size:.5rem;
+    line-height:1.15;
+  }
+}
+</style>
+
 <style id="etiquetas-origem-em-destaque">
 /* Etiqueta de origem no canto superior direito da fotografia, no padrão de RECÉM-PUBLICADOS */
 #inicio-grid .destaque-foto{
