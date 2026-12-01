@@ -565,6 +565,37 @@ header{background-color:#050505 !important;background-image:linear-gradient(rgba
 footer{background-color:#050505 !important;background-image:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.62)),url("imagens/fundo-cinema-4.webp") !important;background-repeat:no-repeat !important;background-position:center center !important;background-size:cover !important;border-top:2px solid var(--yellow) !important;border-bottom:0 !important;}
 @media(max-width:800px){header{background-position:center center !important;background-size:cover !important;}footer{background-position:center center !important;background-size:cover !important;}}
 </style>
+
+<style id="correcao-rolagem-horizontal-menu-celular">
+@media (max-width:800px){
+  .menu-faixa{
+    display:block !important;
+    width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    touch-action:pan-x pan-y;
+    scrollbar-width:none;
+  }
+  .menu-faixa::-webkit-scrollbar{display:none}
+  .menu-faixa nav{
+    display:block !important;
+    width:max-content !important;
+    min-width:0 !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 14px !important;
+  }
+  .menu-faixa .menu-principal{
+    display:flex !important;
+    width:max-content !important;
+    min-width:760px !important;
+    flex-wrap:nowrap !important;
+  }
+}
+</style>
+
 </head>
 
 <body>
