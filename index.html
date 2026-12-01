@@ -840,6 +840,37 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "minotauro",
+    origem: "CIRCUITO",
+    titulo: "Minotauro",
+    tituloOriginal: "Minotaur",
+    diretor: "Andrey Zvyagintsev",
+    ano: 2026,
+    imagem: "imagens/minotauro.jpg",
+    texto: `
+      <p>Numa tentativa de exercitar a escrita, este texto passa por algumas descrições de cenas e, portanto, contém spoilers. Se você ainda não assistiu ao filme, será um prazer ter você de volta depois da sua experiência no cinema.</p>
+
+      <p>Um casarão bem iluminado, integrado à floresta ao redor, numa área nobre e afastada da cidade. Bem decorado, com janelas altas que revelam as árvores, o vento que balança as folhas e o lago mais à frente. À mesa do café da manhã, estão a mãe, o filho e a sogra. Até que o celular toca, o pai pede licença e se retira. Na parte externa, o teor da ligação revela que ele é um empresário. Há uma questão administrativa que precisa ser resolvida imediatamente. Sua ordem é seca: “Resolva”.</p>
+
+      <p>O que sabemos até aqui: ele tem dinheiro, posição social, uma casa confortável e uma vida profissional aparentemente bem resolvida. Depois de ver os desenhos do neto, a avó se despede da nora. O pai e o menino a acompanham até o portão. Ela esquece os óculos e, ao entrar novamente em casa, ele encontra a esposa no celular, numa conversa que parece íntima. Silêncio.</p>
+
+      <p>Em <em>Minotauro</em>, Andrey Zvyagintsev parte de uma adaptação livre de <em>A Mulher Infiel</em>, de Claude Chabrol, mas desloca a história para a Rússia de 2022, onde a guerra na Ucrânia atravessa a rotina da cidade. Gleb, o protagonista, é um empresário influente, habituado a encontrar soluções para os problemas. Quando recebe a determinação de fornecer 14 funcionários para a mobilização militar, sua preocupação é preservar o funcionamento da empresa. Contrata novos motoristas, oferecendo salários atraentes, sabendo que aqueles homens serão enviados ao front. Ele não questiona a estrutura que lhe impõe a tarefa; procura uma maneira de continuar funcionando dentro dela. Em casa, diante da suspeita de traição, Gleb procura mobilizar os recursos e as relações que sempre estiveram à sua disposição.</p>
+
+      <p>A crise conjugal, entretanto, não oferece margem de negociação. A suspeita de traição atinge um ponto que ele contrata alguém para investigar Galina, sua esposa, até que finalmente chega ao amante. A mesma lógica que utiliza nos negócios parece orientar sua vida particular: contornar obstáculos, encontrar soluções e preservar o controle sobre aquilo que considera seu. Existe uma ironia cruel nesse movimento: o homem que consegue organizar a morte de desconhecidos sem se aproximar do campo de batalha não consegue aceitar que sua mulher tenha uma experiência afetiva fora do casamento. A pressão do prefeito exige que ele indique homens para mandar para a guerra; a suspeita de infidelidade o conduz a uma violência com consequências irreversíveis. Em ambas as situações, sua preocupação é preservar a própria posição.</p>
+
+      <p>A guerra situa a narrativa da sociedade russa, em 2022. Modifica o ambiente, a paisagem, a atmosfera em que esse casamento se deteriora. Seu dinheiro e sua posição social oferecem proteção, revelando uma enorme distância de classe que também aparece na relação com Galina: ele está acostumado a organizar a vida ao redor de suas necessidades, enquanto a mulher parece ter encontrado uma brecha para respirar fora daquela configuração.</p>
+
+      <p>Zvyagintsev entrelaça duas formas de violência de maneira indissociável. A guerra oferece uma estrutura burocrática para transformar homens em números, enquanto a crise no casamento revela a natureza desse cara silencioso, aparentemente comedido e elegante. Não se trata de um homem ciumento, mas de alguém que parece incapaz de reconhecer nos outros uma existência independente de seus interesses.</p>
+
+      <p>E, para quem nunca viveu uma guerra, é perturbadora a maneira como o cotidiano continua funcionando ao redor do horror. A família mantém seus hábitos, a empresa continua lucrando, as autoridades seguem exigindo resultados. A guerra não interrompe a vida dos privilegiados na mesma proporção em que ameaça aqueles que não têm recursos para escapar dela. E aqui eu consigo me relacionar. O casamento, apesar de sua deterioração, continua a preservar a aparência de estabilidade que Gleb parece considerar necessária.</p>
+
+      <p>Dmitriy Mazurov e Iris Lebedeva jogam maravilhosamente o jogo. Acho ela um deslumbre, suas escolhas são ótimas, num raio x dessa insatisfação, no quanto tudo aquilo parece enfadonho e o quanto ela não suporta mais a encenação. Ele, num registro inteligente, do cara comum, soterrado na política cotidiana de nunca se expor e seguir o fluxo. Capaz de tudo. O que existe entre os dois parece muito distante de uma tentativa de conservar a fidelidade ou manter intacta a imagem da família feliz. É uma relação em que a possibilidade de escolha sempre esteve distribuída de maneira desigual. Como é que se joga esse jogo se ele já começa nesse cinismo enjoativo?</p>
+
+      <p>Em cartaz, à partir de quinta-feira, 03/12.</p>
+    `
+  },
+
+  {
     id: "o-ser-querido",
     origem: "CIRCUITO",
     titulo: "O Ser Querido",
@@ -1053,6 +1084,8 @@ const filmes = [
   },
   {
     id: "verao-da-lata",
+    arquivado: true,
+    ordemArquivo: -5,
     origem: "CIRCUITO",
     titulo: "Verão da Lata",
     diretor: "Santiago Dellape",
@@ -1555,7 +1588,7 @@ if (opcaoCurta) {
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa", "vicentina-pede-desculpas"];
+  const idsSelecionados = ["verao-da-lata", "camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
@@ -1670,7 +1703,7 @@ function cardFilme(filme){
       <div class="filme-info">
         <p class="origem-filme">${filme.origem}</p>
         <h3>${filme.titulo}</h3>
-        <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.id !== "maca-podre" && filme.id !== "o-ser-querido" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
+        <p class="diretor">${filme.id !== "tudo-pode-ser-visto" && filme.id !== "o-afinador-tuner" && filme.id !== "maca-podre" && filme.id !== "o-ser-querido" && filme.id !== "minotauro" && filme.tituloOriginal ? filme.tituloOriginal + " | " : ""}${filme.diretor} | ${filme.ano}</p>
         <span class="ler-critica">LER →</span>
       </div>
     </a>
