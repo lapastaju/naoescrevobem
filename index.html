@@ -632,6 +632,34 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     margin-left:0 !important;
   }
 }
+
+/* Submenu móvel fora da faixa rolável: evita corte no Safari/iOS */
+.submenu-origens-menu-flutuante{
+  display:block !important;
+  background:#080808 !important;
+  border:1px solid var(--yellow) !important;
+  border-top:2px solid var(--yellow) !important;
+  box-shadow:0 8px 18px rgba(0,0,0,.65) !important;
+  padding:6px 0 !important;
+}
+.submenu-origens-menu-flutuante a,
+.submenu-origens-menu-flutuante a:visited,
+.submenu-origens-menu-flutuante a:active{
+  display:block !important;
+  color:#fff !important;
+  background:#080808 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  padding:12px 16px !important;
+  font-size:.82rem !important;
+  line-height:1.25 !important;
+  text-decoration:none !important;
+}
+.submenu-origens-menu-flutuante a:hover,
+.submenu-origens-menu-flutuante a:focus,
+.submenu-origens-menu-flutuante a:focus-visible{
+  color:var(--yellow) !important;
+}
 </style>
 
 
@@ -2082,53 +2110,76 @@ function montarInicio(){
     ordemDestaques.map(id => filmes.find(filme => filme.id === id)).filter(Boolean).map(cardFilme).join("");
 }
 
+let submenuDestaquePlaceholder = null;
+
+function fecharSubmenuDestaque(){
+  const submenu = document.querySelector(".submenu-origens-menu-flutuante");
+  if (submenu && submenuDestaquePlaceholder && submenuDestaquePlaceholder.parentNode) {
+    submenuDestaquePlaceholder.parentNode.insertBefore(submenu, submenuDestaquePlaceholder);
+    submenuDestaquePlaceholder.remove();
+  }
+  if (submenu) {
+    submenu.classList.remove("submenu-origens-menu-flutuante");
+    submenu.removeAttribute("style");
+  }
+  const menu = document.querySelector(".menu-destaque");
+  if (menu) menu.classList.remove("aberto");
+  const link = document.getElementById("menu-inicio");
+  if (link) link.setAttribute("aria-expanded", "false");
+  submenuDestaquePlaceholder = null;
+}
+
 function acionarDestaque(event){
   const menu = document.querySelector(".menu-destaque");
-  const submenu = menu ? menu.querySelector(".submenu-origens") : null;
   const link = document.getElementById("menu-inicio");
-  if (!menu || !submenu || !link) return false;
+  if (!menu || !link) return false;
 
   event.preventDefault();
   mostrarPagina("inicio");
 
-  /* Em telas grandes, a abertura é controlada pelo hover do CSS. */
+  /* Em telas grandes, a abertura continua controlada pelo hover do CSS. */
   if (!window.matchMedia("(max-width: 800px)").matches) return false;
 
-  menu.classList.remove("recolhido");
-  const aberto = !menu.classList.contains("aberto");
+  const aberto = menu.classList.contains("aberto");
   if (aberto) {
-    const rect = link.getBoundingClientRect();
-    submenu.style.position = "fixed";
-    submenu.style.top = Math.round(rect.bottom + 2) + "px";
-    submenu.style.left = Math.max(8, Math.round(rect.left)) + "px";
-    submenu.style.right = "auto";
-    submenu.style.width = "min(190px, calc(100vw - 16px))";
-    submenu.style.maxHeight = "none";
-    submenu.style.overflow = "visible";
-    submenu.style.zIndex = "10000";
-    menu.classList.add("aberto");
-    link.setAttribute("aria-expanded", "true");
-  } else {
-    menu.classList.remove("aberto");
-    link.setAttribute("aria-expanded", "false");
-    submenu.removeAttribute("style");
+    fecharSubmenuDestaque();
+    return false;
   }
+
+  const submenu = menu.querySelector(".submenu-origens");
+  if (!submenu) return false;
+
+  menu.classList.remove("recolhido");
+  const rect = link.getBoundingClientRect();
+
+  /* Retira o submenu da faixa rolável para que o celular não o recorte. */
+  submenuDestaquePlaceholder = document.createComment("posição original do submenu");
+  submenu.parentNode.insertBefore(submenuDestaquePlaceholder, submenu);
+  document.body.appendChild(submenu);
+  submenu.classList.add("submenu-origens-menu-flutuante");
+  submenu.style.display = "block";
+  submenu.style.position = "fixed";
+  submenu.style.top = Math.round(rect.bottom + 2) + "px";
+  submenu.style.left = Math.max(8, Math.round(rect.left)) + "px";
+  submenu.style.right = "auto";
+  submenu.style.width = "min(190px, calc(100vw - 16px))";
+  submenu.style.maxHeight = "none";
+  submenu.style.overflow = "visible";
+  submenu.style.zIndex = "10000";
+  menu.classList.add("aberto");
+  link.setAttribute("aria-expanded", "true");
   return false;
 }
 
 function mostrarCategoria(origem, atualizarUrl = true){
+  fecharSubmenuDestaque();
   const menu = document.querySelector(".menu-destaque");
   if (menu) {
-    menu.classList.remove("aberto");
     menu.classList.add("recolhido");
     menu.addEventListener("mouseleave", function liberarSubmenu(){
       menu.classList.remove("recolhido");
     }, {once:true});
-    const submenu = menu.querySelector(".submenu-origens");
-    if (submenu) submenu.removeAttribute("style");
   }
-  const destaqueLink = document.getElementById("menu-inicio");
-  if (destaqueLink) destaqueLink.setAttribute("aria-expanded", "false");
   const resultados = filmes.filter(filme => filme.origem === origem);
   document.getElementById("titulo-categoria-origem").textContent = origem;
   document.getElementById("categoria-grid").innerHTML = resultados.length
