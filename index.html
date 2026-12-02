@@ -1169,6 +1169,30 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "fiz-um-foguete-imaginando-que-voce-vinha",
+    ordemArquivo: 0,
+    arquivado: true,
+    destaque: false,
+    origem: "CIRCUITO",
+    titulo: "Fiz um Foguete Imaginando que Você Vinha",
+    diretor: "Janaína Marques",
+    ano: 2026,
+    imagem: "imagens/fiz-um-foguete-imaginando-que-voce-vinha.jpeg",
+    texto: `
+      <p>A memória é também a invenção da lembrança. É encher com algodão os espaços não preenchidos. Se ouvir atentamente ao olhar para dentro. Não é mentir, perceba. Mas eleger o que conecta os fios do sentido. Rosa, diante de uma ressonância magnética, é orientada, em caso de pânico, a fechar os olhos e lembrar de algum momento que a faça feliz. E ela, que nem em pânico estava, aceita o desafio.</p>
+
+      <p>Em <em>Fiz um Foguete Imaginando que Você Vinha</em>, Janaína Marques parte da ausência para construir uma ponte entre Rosa e Dalva, mãe e filha separadas durante a infância. Há uma história familiar atravessada por uma prisão, por julgamentos e por acontecimentos que Rosa não conseguia compreender por ser uma criança rodeada por versões sobre a partida da mãe, atravessadas pelo machismo, pelas acusações e pelos dedos apontados, sem abertura para pensar por si mesma. Rosa cresceu tentando organizar a imagem materna que, durante muito tempo, só conseguiu conhecer através das consequências de seu desaparecimento.</p>
+
+      <p>A situação de Dalva é particularmente importante. Ela foi presa depois de intervir para impedir que um homem matasse uma mulher. Mas uma criança não dispõe de recursos para compreender as circunstâncias de uma prisão, muito menos para contestar as versões dos adultos. O filme encontra uma questão interessante nessa herança: quanto daquilo que acreditamos sobre nossos pais pertence realmente à nossa experiência e quanto foi construído a partir da percepção de outras pessoas?</p>
+
+      <p>A viagem da protagonista permite suspender a visão alheia. A estrada é longa, o caminho é surpreendente e o reencontro com a mãe lhe permite experimentar a convivência que não teve oportunidade de construir. A jornada inédita do encontro com Dalva é um ponto interessante do roteiro. Ela não aparece como uma figura idealizada, construída para corresponder à necessidade afetiva da filha. Ela tem personalidade própria, é irreverente e está em perfeita sintonia com os fragmentos que Rosa preservou da mãe e com aquilo que decidiu eleger como fundamental de tudo o que ouviu sobre ela.</p>
+
+      <p>Verônica Cavalcanti e Luciana Souza se complementam lindamente e constroem, a partir dessa relação, a memória que não lhes contaram. Há estranheza, um incômodo ligeiro, desencaixes, mas o olhar do afeto silencia e acalenta. Mesmo quando não se compreendem, se estranham, se provocam. Rosa não está simplesmente procurando uma explicação para o passado. Ela parece percorrer o mapa da figura materna, com uma escuta aberta, ocupando sua própria história, para que essa mãe exista sob o olhar de sua maturidade. É mais do que um recomeço. É um brinde íntimo de boas-vindas. De boa vida. Delicadíssimo.</p>
+
+      <p>Em cartaz, à partir de quinta-feira, 03/12.</p>
+    `
+  },
+  {
     id: "minotauro",
     ordemArquivo: 1,
     arquivado: true,
@@ -2012,7 +2036,7 @@ function montarRecemPublicados(){
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["verao-da-lata", "camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen", "feito-pipa"];
+  const idsSelecionados = ["no-passo-da-cobra", "verao-da-lata", "camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
