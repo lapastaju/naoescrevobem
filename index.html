@@ -487,7 +487,7 @@ header{
 .busca-global-item small{display:block;color:#d0d0d0;font-family:Arial,sans-serif;font-size:.76rem;line-height:1.5}
 .busca-global-tipo{color:#aaa;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
 .busca-global-vazio{padding:14px;color:#ddd;font-family:Arial,sans-serif;font-size:.82rem}
-@media(max-width:800px){.menu-faixa{overflow:visible}.menu-faixa nav{min-width:0;width:max-content;max-width:none;padding:0 14px}.menu-faixa .menu-principal{width:max-content;min-width:760px;gap:0}.busca-global-wrap{flex-basis:205px;margin-left:14px}.busca-global-resultados{position:absolute;top:calc(100% + 2px);left:auto;right:0;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:60vh;overflow-x:hidden}}
+@media(max-width:800px){.menu-faixa{overflow:visible}.menu-faixa nav{min-width:0;width:max-content;max-width:none;padding:0 14px}.menu-faixa .menu-principal{width:max-content;min-width:760px;gap:0}.busca-global-wrap{flex-basis:205px;margin-left:14px}.busca-global-resultados{position:fixed;left:8px;right:8px;width:auto;max-width:none;max-height:55vh;overflow-x:hidden;z-index:20000}}
 
 </style>
   <meta name="disfora-site-verification" content="bfd05613769b1341d60fe7afbf3e0fde">
@@ -2353,6 +2353,19 @@ function buscarEmTodoSite(){
  midiasFisicas.forEach(m=>{if(`${m.titulo} ${textoSemHtml(m.texto)}`.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"MÍDIA FÍSICA",id:m.id,titulo:m.titulo,sub:"MÍDIA FÍSICA",texto:textoSemHtml(m.texto).slice(0,190)});});
  nostalgias.forEach(n=>{if(`${n.titulo} ${textoSemHtml(n.texto)}`.toLocaleLowerCase("pt-BR").includes(termo))resultados.push({tipo:"NOSTALGIA",id:n.id,titulo:n.titulo,sub:"NOSTALGIA",texto:textoSemHtml(n.texto).slice(0,190)});});
  const items=resultados.slice(0,30);painel.innerHTML=items.length?items.map(r=>`<a class="busca-global-item" href="?${r.tipo==="FILME"?"filme":r.tipo==="LISTA"?"lista":r.tipo==="MÍNIMOS ÓBVIOS"?"minimo":r.tipo==="MÍDIA FÍSICA"?"midia":"nostalgia"}=${encodeURIComponent(r.id)}" aria-label="Abrir ${r.titulo}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;abrirResultadoBusca('${r.tipo}','${r.id}');return false;"><strong>${r.titulo}</strong></a>`).join(""):`<div class="busca-global-vazio">Nenhum resultado encontrado.</div>`;painel.classList.add("aberto");
+ if(window.matchMedia("(max-width:800px)").matches){
+   const rect=campo.getBoundingClientRect();
+   painel.style.position="fixed";
+   painel.style.top=Math.round(rect.bottom+3)+"px";
+   painel.style.left="8px";
+   painel.style.right="8px";
+   painel.style.width="auto";
+   painel.style.maxWidth="none";
+   painel.style.maxHeight="55vh";
+   painel.style.zIndex="20000";
+ }else{
+   painel.removeAttribute("style");
+ }
 }
 document.addEventListener("click",function(event){const area=document.querySelector(".busca-global-wrap");if(area&&!area.contains(event.target))fecharBuscaGlobal();});
 
