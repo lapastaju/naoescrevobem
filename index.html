@@ -861,6 +861,17 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 }
 </style>
 
+<style id="trailer-critica-e-legendas">
+.trailer-critica{position:relative;width:100%;aspect-ratio:16/9;margin:35px auto 40px;background:#000}
+.trailer-critica iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(min-width:601px){
+  #inicio .recem-publicado-legenda{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:2px;white-space:normal}
+  #inicio .recem-publicado-titulo{display:block;flex:0 0 100%;max-width:100%}
+  #inicio .recem-publicado-separador:nth-child(2){display:none}
+  #inicio .recem-publicado-diretor{display:block;flex:0 1 auto;max-width:calc(100% - 55px)}
+  #inicio .recem-publicado-ano{display:block;flex:0 0 auto}
+}
+</style>
 </head>
 
 <body>
@@ -1114,6 +1125,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <p id="critica-dados" class="dados-filme"></p>
     <img id="critica-imagem" class="imagem-critica" src="" alt="">
     <div id="critica-texto" class="texto-critica"></div>
+    <div id="critica-trailer"></div>
 
     <section class="area-comentarios">
       <div class="comentarios-titulo">COMENTÁRIOS</div>
@@ -1168,6 +1180,34 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
    ========================================================== */
 
 const filmes = [
+  {
+    id: "apenas-uma-ilusao",
+    ordemArquivo: -1,
+    arquivado: true,
+    destaque: false,
+    origem: "CIRCUITO",
+    titulo: "Apenas uma Ilusão",
+    tituloOriginalCritica: "Juste une Illusion",
+    trailer: "https://www.youtube.com/embed/r3bp1Yc2I34?cc_load_policy=1",
+    diretor: "Olivier Nakache, Éric Toledano",
+    ano: 2026,
+    imagem: "imagens/apenas-uma-ilusao.jpg",
+    texto: `
+      <p>Eu gosto dessa cadência da comédia que se constrói aos poucos. A gente entende rapidamente que é um filme sobre uma família, seus laços, afetos e pontes. E compreende também que há leveza. Num recorte bastante específico da França, em 1985, sob o olhar do protagonista Vincent, um menino de 13 anos, que se apaixona pela primeira vez e começa a compreender o mundo com mais alcance e curiosidade. Seu irmão mais velho, apaixonado por musica, é alvo constante de briga por espaço, mas muito atento ao seu despertar. Os pais, no equilíbrio da vida profissional e na transição para os computadores começando a dominar as repartições, buscam se instrumentalizar não só tecnologicamente, mas às demandas dos filhos, indivíduos em formação.</p>
+
+      <p>Há uma quantidade enorme de referências de época em <em>Apenas uma Ilusão</em>, mas o filme vai muito além da ambientação. A França de 1985 aparece também nas preocupações que atravessam aquela família: o desemprego, as mudanças no mercado de trabalho, a emancipação feminina, as tensões relacionadas à identidade e a dificuldade de encontrar um lugar numa sociedade que ainda engatinha no convívio com as diferenças. Há uma realidade econômica e social que cruza e interfere na manutenção da vida doméstica.</p>
+
+      <p>A família Dayan, de origem judaica, carrega uma história de pertencimento que também passa pelas relações entre França e Argélia. Essa dimensão aparece no cotidiano, nas referências religiosas e nas experiências de discriminação, sem exigir que Vincent tenha plena consciência do peso histórico daquilo que está começando a descobrir. A preparação para o bar mitzvá, por exemplo, não é somente uma etapa religiosa. Ela também integra esse conjunto de experiências por meio das quais o menino começa a tatear a compreensão da sua origem.</p>
+
+      <p>A adolescência se apresenta na brecha em que os adultos e suas explicações perdem um pouco da autoridade do saber. Eles não saciam mais a sua demanda. O menino, diante do primeiro amor e da beliscada das primeiras frustrações, experimenta situações pequenas para quem olha de fora, mas enormes para quem está vivendo aquilo pela primeira vez. Simon Boublil é espetacular nas escolhas que faz, porque a jornada é tão bem traduzida pelo olhar dele que é difícil imaginar o filme sem a sua contribuição.</p>
+
+      <p>A relação com o irmão mais velho (Alexis Rosenstiehl, ótimo), é um elemento importante; as diferenças entre o funk de Vincent e a cold wave de Arnaud ajudam a marcar duas maneiras distintas de construir a identidade e encontrar a sua turma. A trilha inclui The Cure, Joy Division, Téléphone, Earth, Wind & Fire e outros artistas. Arnaud já atravessou algumas etapas que o irmão está começando a descobrir, e essa distância produz uma relação bastante particular. E, quando a narrativa exige mais dos dois, ela se mostra da melhor maneira.</p>
+
+      <p>É interessante observar como as mudanças profissionais dos pais repercutem na dinâmica familiar. A mãe procura ampliar suas possibilidades de trabalho, enquanto o pai atravessa dificuldade profissional que atinge sua posição e sua autoestima. A chegada dos computadores e as transformações nas repartições fazem parte de um mundo que começa a exigir outras habilidades. Não se trata apenas de aprender a lidar com novas máquinas, mas de perceber que as transformações se misturam às disputas por reconhecimento, às responsabilidades domésticas e às expectativas de cada um.</p>
+
+      <p>O filme encontra boa parte da sua graça nesse trânsito entre os personagens. As brigas dos pais e também os momentos de intimidade. Não é exatamente original recorrer a uma cena de dança para extravasar e reorganizar os conflitos, mas é irresistível, especialmente porque Camille Cottin e Louis Garrel estão muito bem, exercitando o tempo de comédia e encarando com conforto suas cenas mais dramáticas. As primeiras experiências amorosas e as questões relacionadas à identidade e à religião são pequenos terremotos que vão modificando a percepção de Vincent. E de todos ao seu redor, ele é realmente adorável. A comédia se alimenta justamente da desproporção entre o tamanho que as coisas têm para quem as vive pela primeira vez e o olhar dos familiares, com um pouco mais de estrada e tentam protegê-lo sem desviar o curso. É bacana quando os adultos se transformam em pais na prática.</p>
+    `
+  },
   {
     id: "fiz-um-foguete-imaginando-que-voce-vinha",
     ordemArquivo: 0,
@@ -2036,7 +2076,7 @@ function montarRecemPublicados(){
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["no-passo-da-cobra", "verao-da-lata", "camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime", "jim-queen"];
+  const idsSelecionados = ["retratos-da-varzea", "no-passo-da-cobra", "verao-da-lata", "camisas-negras", "como-tu-me-ves", "josephine-fragmentos-de-um-crime"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
@@ -2617,6 +2657,12 @@ function abrirCritica(id, atualizarUrl = true){
   document.getElementById("critica-imagem").src = filme.imagem;
   document.getElementById("critica-imagem").alt = filme.titulo;
   document.getElementById("critica-texto").innerHTML = filme.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
+  const trailerContainer = document.getElementById("critica-trailer");
+  if(trailerContainer){
+    trailerContainer.innerHTML = filme.trailer
+      ? `<div class="trailer-critica"><iframe src="${filme.trailer}" title="Trailer de ${filme.titulo}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+      : "";
+  }
 
   const indiceAtual = filmes.findIndex(item => item.id === filme.id);
   const botaoProximo = document.querySelector('[onclick="proximaCritica()"]');
