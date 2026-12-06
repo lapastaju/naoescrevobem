@@ -935,9 +935,9 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
         <div class="menu-destaque">
           <a href="#inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; return acionarDestaque(event);" id="menu-inicio" aria-haspopup="true" aria-expanded="false">CATEGORIAS</a>
           <div class="submenu-origens">
-            <a href="?categoria=CLÁSSICOS" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('CLÁSSICOS'); return false;">CLÁSSICOS</a>
+            <a href="?categoria=CLÁSSICOS" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('CLÁSSICOS'); return false;">CLÁSSICOS <span class="categoria-em-breve">(em breve)</span></a>
             <a href="?categoria=CIRCUITO" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('CIRCUITO'); return false;">CIRCUITO</a>
-            <a href="?categoria=CURTAS" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('CURTAS'); return false;">CURTAS</a>
+            <a href="?categoria=CURTAS" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('CURTAS'); return false;">CURTAS <span class="categoria-em-breve">(em breve)</span></a>
             <a href="?categoria=DESTAQUE" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('DESTAQUE'); return false;">DESTAQUE</a>
             <a href="?categoria=FESTIVAL" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('FESTIVAL'); return false;">FESTIVAL</a>
             <a href="?categoria=STREAMING" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('STREAMING'); return false;">STREAMING</a>
@@ -1171,7 +1171,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
   </div>
   <div class="copyright-site">© 2026 Não Escrevo Bem. Todos os direitos reservados.</div>
   <div style="display:flex;justify-content:center;align-items:center;margin-top:12px;min-height:18px">
-    <div style="transform:scale(.8);transform-origin:center">
+    <div style="transform:scale(.65);transform-origin:center">
       <script src="https://www.stats4u.net/s4u.js" data-id="5206179643" data-style="4438" async></script>
     </div>
   </div>
@@ -2954,6 +2954,28 @@ carregarPeloEndereco();
   margin:5px auto 0;
   border-top:1px solid var(--yellow);
   opacity:.65;
+}
+</style>
+
+<style id="acabamento-dropdown-categorias">
+/* Contorno discreto para separar visualmente o submenu do conteúdo abaixo. */
+@media (min-width:801px){
+  .menu-faixa .menu-principal .menu-destaque .submenu-origens{
+    border:1px solid var(--yellow) !important;
+    border-top:2px solid var(--yellow) !important;
+    box-shadow:0 8px 18px rgba(0,0,0,.65) !important;
+  }
+}
+</style>
+
+
+<style id="indicacao-categorias-em-breve">
+.menu-principal .submenu-origens .categoria-em-breve{
+  color:#929292;
+  font-size:.66rem;
+  font-weight:normal;
+  letter-spacing:0;
+  white-space:nowrap;
 }
 </style>
 
