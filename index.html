@@ -2609,7 +2609,7 @@ function buscarEmTodoSite(){
    adicionar("LISTA",l,l.titulo,l.etiqueta,conteudo);
  });
  minimosObvios.forEach(m=>{
-   const conteudo=`${m.titulo} ${m.destaque||""} ${textoSemHtml(m.texto)}`;
+   const conteudo=`${m.titulo} ${m.diretor||""} ${m.destaque||""} ${textoSemHtml(m.texto)}`;
    adicionar("MÍNIMOS ÓBVIOS",m,m.titulo,"MÍNIMOS ÓBVIOS",conteudo);
  });
  midiasFisicas.forEach(m=>{
@@ -2646,6 +2646,7 @@ const minimosObvios = [
   {
     id: "once-apenas-uma-vez",
     titulo: "Once – Apenas uma vez",
+    diretor: "John Carney",
     imagem: "imagens/once-apenas-uma-vez.jpg",
     destaque: "Eu vou embora porque eu preciso saber como a minha vida funciona sem a tua direção.",
     texto: `
@@ -2657,6 +2658,7 @@ const minimosObvios = [
   {
     id: "volver",
     titulo: "Volver",
+    diretor: "Pedro Almodóvar",
     imagem: "volver.jpg",
     destaque: "Deixar o amor desaparecer aos poucos, sem pistas, feito vidro embaçado de vapor.",
     texto: `
@@ -2672,6 +2674,7 @@ const minimosObvios = [
   {
     id: "o-pecado-de-todos-nos",
     titulo: "O pecado de todos nós",
+    diretor: "John Huston",
     imagem: "o-pecado-de-todos-nos.jpg",
     destaque: "Uma série de bagunças menores em total sintonia com o todo.",
     texto: `
@@ -2701,6 +2704,7 @@ const minimosObvios = [
   {
     id: "o-ceu-de-suely",
     titulo: "O céu de Suely",
+    diretor: "Karim Aïnouz",
     imagem: "imagens/o-ceu-de-suely.jpeg",
     destaque: "Pensei nos meus mínimos óbvios. Daquilo que não deve ser banalizado, não deve ser desperdiçado.",
     texto: `
