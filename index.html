@@ -2755,9 +2755,8 @@ function abrirMinimo(id, atualizarUrl = true){
   document.getElementById("minimo-destaque").textContent = minimo.destaque;
   document.getElementById("minimo-texto").innerHTML = minimo.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
 
-  document.title = `${minimo.titulo} — Mínimos Óbvios | Não Escrevo Bem`;
-
   mostrarPagina("pagina-minimo", false);
+  document.title = `${minimo.titulo} — Mínimos Óbvios | Não Escrevo Bem`;
 
   if(atualizarUrl){
     const url = new URL(window.location.href);
@@ -2864,10 +2863,8 @@ function abrirMidiaFisica(id, atualizarUrl = true){
     indiceCarrosselMidia = 0;
   }
   document.getElementById("midia-fisica-texto").innerHTML = item.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
-
-  document.title = `${item.titulo} — Mídia Física | Não Escrevo Bem`;
-
   mostrarPagina("pagina-midia-fisica", false);
+  document.title = `${item.titulo} — Mídia Física | Não Escrevo Bem`;
 
   if(atualizarUrl){
     const url = new URL(window.location.href);
@@ -3001,8 +2998,11 @@ function carregarPeloEndereco(){
     abrirLista(listaId, false);
   }else if(minimoId && minimosObvios.some(item => item.id === minimoId)){
     abrirMinimo(minimoId, false);
+    registrarVisualizacaoInterna();
   }else if(midiaId && midiasFisicas.some(item => item.id === midiaId)){
-    abrirMidiaFisica(midiaId, false);}else if(categoria && ["FESTIVAL","STREAMING","CIRCUITO","CURTAS","CLÁSSICOS","DESTAQUE"].includes(categoria)){
+    abrirMidiaFisica(midiaId, false);
+    registrarVisualizacaoInterna();
+  }else if(categoria && ["FESTIVAL","STREAMING","CIRCUITO","CURTAS","CLÁSSICOS","DESTAQUE"].includes(categoria)){
     mostrarCategoria(categoria, false);
   }else{
     const paginaHash = window.location.hash.replace("#", "");
