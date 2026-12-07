@@ -2604,7 +2604,12 @@ function buscarFilmes(){
 
 
 function textoSemHtml(html){const elemento=document.createElement("div");elemento.innerHTML=html||"";return (elemento.textContent||elemento.innerText||"").replace(/\s+/g," ").trim();}
-function fecharBuscaGlobal(){const painel=document.getElementById("busca-global-resultados");if(painel)painel.classList.remove("aberto");}
+function fecharBuscaGlobal(){
+ const painel=document.getElementById("busca-global-resultados");
+ if(painel){painel.classList.remove("aberto");painel.removeAttribute("style");}
+ const area=document.querySelector(".busca-global-wrap");
+ if(painel&&area&&painel.parentElement===document.body)area.appendChild(painel);
+}
 function abrirResultadoBusca(tipo,id){fecharBuscaGlobal();const campo=document.getElementById("busca-global");if(campo)campo.blur();if(tipo==="FILME")abrirCritica(id);else if(tipo==="LISTA")abrirLista(id);else if(tipo==="MÍNIMOS ÓBVIOS")abrirMinimo(id);else if(tipo==="MÍDIA FÍSICA")abrirMidiaFisica(id);}
 function normalizarBuscaGlobal(valor){
  return (valor||"").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
@@ -2646,16 +2651,29 @@ function buscarEmTodoSite(){
  }).join(""):`<div class="busca-global-vazio">Nenhum resultado encontrado.</div>`;
  painel.classList.add("aberto");
  if(window.matchMedia("(max-width:800px)").matches){
+   /* No celular, tira a lista de dentro da faixa de navegação rolável.
+      Assim o Safari não a recorta nem a deixa atrás do conteúdo da página. */
+   if(painel.parentElement!==document.body)document.body.appendChild(painel);
    const rect=campo.getBoundingClientRect();
+   const alturaViewport=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+   const topo=Math.round(rect.bottom+4);
+   const espaco=Math.max(90,Math.floor(alturaViewport-topo-12));
    painel.style.position="fixed";
-   painel.style.top=Math.round(rect.bottom+3)+"px";
-   painel.style.left="8px";
-   painel.style.right="8px";
-   painel.style.width="auto";
-   painel.style.maxWidth="none";
-   painel.style.maxHeight="55vh";
-   painel.style.zIndex="20000";
+   painel.style.top=topo+"px";
+   painel.style.left=Math.round(rect.left)+"px";
+   painel.style.right="auto";
+   painel.style.width=Math.round(rect.width)+"px";
+   painel.style.minWidth="0";
+   painel.style.maxWidth=Math.round(rect.width)+"px";
+   painel.style.maxHeight=Math.min(260,espaco)+"px";
+   painel.style.overflowY="auto";
+   painel.style.overflowX="hidden";
+   painel.style.webkitOverflowScrolling="touch";
+   painel.style.zIndex="2147483000";
  }else{
+   if(painel.parentElement===document.body){
+     const area=document.querySelector(".busca-global-wrap");if(area)area.appendChild(painel);
+   }
    painel.removeAttribute("style");
  }
 }
