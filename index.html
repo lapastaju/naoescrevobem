@@ -978,6 +978,18 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 }
 </style>
 
+
+<style id="ajuste-altura-resultados-busca-celular">
+/* Apenas no celular: limita a lista de resultados para não ficar encoberta pelo teclado. */
+@media(max-width:800px){
+  .busca-global-resultados{
+    max-height:min(28vh,220px) !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+}
+</style>
 </head>
 
 <body>
