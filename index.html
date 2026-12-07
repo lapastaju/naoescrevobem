@@ -479,6 +479,7 @@ header{
 .busca-global-icone{font-family:Arial,sans-serif;font-size:24px;line-height:1;color:#070707}
 .busca-global-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#070707;font-family:Arial,sans-serif;font-size:.78rem;padding:4px 0}
 .busca-global-wrap input::placeholder{color:#28200a;opacity:.8}
+@media(max-width:800px){.busca-global-wrap input{font-size:16px !important}}
 .busca-global-resultados{display:none;position:absolute;top:calc(100% + 2px);left:auto;right:0;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;max-height:65vh;overflow-y:auto;overflow-x:hidden;background:#101010;border:1px solid var(--yellow);box-shadow:0 10px 28px rgba(0,0,0,.55);z-index:1000;text-align:left}
 .busca-global-resultados.aberto{display:block}
 .busca-global-item{display:block;padding:10px 15px;margin:2px 0;border-bottom:1px solid #292929;color:var(--white);text-decoration:none;cursor:pointer;white-space:normal;overflow-wrap:anywhere;word-break:normal;min-width:0;box-sizing:border-box}
@@ -2599,7 +2600,7 @@ function normalizarBuscaGlobal(valor){
 function buscarEmTodoSite(){
  const campo=document.getElementById("busca-global"),painel=document.getElementById("busca-global-resultados");if(!campo||!painel)return;
  const termo=normalizarBuscaGlobal(campo.value);
- if(!termo){painel.innerHTML="";painel.classList.remove("aberto");return;}
+ if(termo.length<4){painel.innerHTML="";painel.classList.remove("aberto");painel.removeAttribute("style");return;}
  const porTitulo=[],porConteudo=[];
  function adicionar(tipo,item,titulo,sub,conteudo){
    const tituloNormalizado=normalizarBuscaGlobal(titulo);
@@ -2639,12 +2640,12 @@ function buscarEmTodoSite(){
    const rect=campo.getBoundingClientRect();
    painel.style.position="fixed";
    painel.style.top=Math.round(rect.bottom+4)+"px";
-   painel.style.left="8px";
-   painel.style.right="8px";
-   painel.style.width="auto";
+   painel.style.left=Math.round(rect.left)+"px";
+   painel.style.right="auto";
+   painel.style.width=Math.round(rect.width)+"px";
    painel.style.minWidth="0";
-   painel.style.maxWidth="none";
-   painel.style.maxHeight="27vh";
+   painel.style.maxWidth=Math.round(rect.width)+"px";
+   painel.style.maxHeight="20vh";
    painel.style.overflowY="auto";
    painel.style.overflowX="hidden";
    painel.style.webkitOverflowScrolling="touch";
