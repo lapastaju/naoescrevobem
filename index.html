@@ -3087,5 +3087,18 @@ carregarPeloEndereco();
 }
 </style>
 
+<style id="ajuste-primeiro-toque-submenus-mobile">
+/* Em celulares, não deixar o estado :hover do primeiro toque competir com o clique.
+   A abertura passa a depender exclusivamente da classe .aberto controlada pelo JS. */
+@media (max-width:800px) and (hover:none){
+  .menu-faixa .menu-principal .menu-destaque:not(.aberto):hover .submenu-origens{
+    display:none !important;
+  }
+  .menu-faixa .menu-principal .menu-destaque.aberto .submenu-origens{
+    display:block !important;
+  }
+}
+</style>
+
 </body>
 </html>
