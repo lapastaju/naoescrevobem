@@ -527,6 +527,13 @@ header{
   font-size:.78rem;
   margin:0 0 20px;
 }
+.comentarios-inicio .disfora-scroll-area{
+  max-height:550px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
 .comentarios-inicio [data-disfora-comments]{min-height:1px}
 @media(max-width:600px){
   .convite-comentarios{font-size:.7rem;margin:34px auto 24px}
@@ -1027,7 +1034,9 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <section id="comentarios-inicio" class="comentarios-inicio">
     <h2>FALE COMIGO</h2>
     <p>Comentários, observações e sugestões sobre o site e os filmes são bem-vindos.</p>
-    <div data-disfora-comments></div>
+    <div class="disfora-scroll-area">
+      <div data-disfora-comments></div>
+    </div>
   </section>
 
   <div class="centro">
