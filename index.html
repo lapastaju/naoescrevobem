@@ -2755,6 +2755,8 @@ function abrirMinimo(id, atualizarUrl = true){
   document.getElementById("minimo-destaque").textContent = minimo.destaque;
   document.getElementById("minimo-texto").innerHTML = minimo.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
 
+  document.title = `${minimo.titulo} — Mínimos Óbvios | Não Escrevo Bem`;
+
   mostrarPagina("pagina-minimo", false);
 
   if(atualizarUrl){
@@ -2862,6 +2864,9 @@ function abrirMidiaFisica(id, atualizarUrl = true){
     indiceCarrosselMidia = 0;
   }
   document.getElementById("midia-fisica-texto").innerHTML = item.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
+
+  document.title = `${item.titulo} — Mídia Física | Não Escrevo Bem`;
+
   mostrarPagina("pagina-midia-fisica", false);
 
   if(atualizarUrl){
