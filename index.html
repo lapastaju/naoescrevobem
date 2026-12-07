@@ -49,6 +49,8 @@ nav a:hover,nav a.ativo{color:var(--yellow)}
 .menu-destaque:hover .submenu-origens,
 .menu-destaque.aberto .submenu-origens{display:block}
 .menu-destaque.recolhido .submenu-origens{display:none !important}
+
+
 .menu-principal .submenu-origens a{display:block;border:0;padding:9px 15px;color:var(--white);font-size:.76rem;letter-spacing:.5px}
 .menu-principal .submenu-origens a:hover,.menu-principal .submenu-origens a:focus{color:var(--yellow)}
 
@@ -488,9 +490,51 @@ header{
 .busca-global-vazio{padding:14px;color:#ddd;font-family:Arial,sans-serif;font-size:.82rem}
 @media(max-width:800px){.menu-faixa{overflow:visible}.menu-faixa nav{min-width:0;width:max-content;max-width:none;padding:0 14px}.menu-faixa .menu-principal{width:max-content;min-width:760px;gap:0}.busca-global-wrap{flex-basis:205px;margin-left:14px}.busca-global-resultados{position:fixed;left:8px;right:8px;width:auto;max-width:none;max-height:55vh;overflow-x:hidden;z-index:20000}}
 
+/* Comentários centralizados: um único espaço na página inicial. */
+.convite-comentarios{
+  max-width:900px;
+  margin:42px auto 30px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  color:#aaa;
+  font-family:"Courier New",monospace;
+  font-size:.78rem;
+  line-height:1.6;
+  text-align:center;
+}
+.convite-comentarios a{
+  color:var(--yellow);
+  border-bottom:1px solid var(--yellow);
+}
+.convite-comentarios a:hover{color:var(--white)}
+.comentarios-inicio{
+  max-width:900px;
+  margin:48px auto 12px;
+  padding-top:24px;
+  border-top:1px solid var(--yellow);
+}
+.comentarios-inicio h2{
+  color:var(--yellow);
+  font-family:Arial,sans-serif;
+  font-size:1rem;
+  font-weight:400;
+  letter-spacing:3px;
+  margin:0 0 8px;
+}
+.comentarios-inicio p{
+  color:#aaa;
+  font-family:"Courier New",monospace;
+  font-size:.78rem;
+  margin:0 0 20px;
+}
+.comentarios-inicio [data-disfora-comments]{min-height:1px}
+@media(max-width:600px){
+  .convite-comentarios{font-size:.7rem;margin:34px auto 24px}
+  .comentarios-inicio{margin-top:38px;padding-top:20px}
+}
 </style>
   <meta name="disfora-site-verification" content="bfd05613769b1341d60fe7afbf3e0fde">
-  <script src="https://disfora.com/public/disfora.js" async></script>
+  <script src="https://disfora.com/public/disfora.js" async data-floating-button="false"></script>
 <style>
 .area-comentarios{margin-top:52px;padding-top:22px;border-top:1px solid #2a2a2a}
 .area-comentarios .comentarios-titulo{color:var(--yellow);font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;margin:0 0 18px}
@@ -947,7 +991,12 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
         <a href="#minimos-obvios" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('minimos-obvios'); return false;" id="menu-minimos-obvios">MÍNIMOS ÓBVIOS</a>
         <a href="#midia-fisica" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('midia-fisica'); return false;" id="menu-midia-fisica">MÍDIA FÍSICA</a>
         <a href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;" id="menu-arquivo">ARQUIVO</a>
-        <a href="#sobre" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('sobre'); return false;" id="menu-sobre">SOBRE</a>
+        <div class="menu-destaque menu-sobre-dropdown">
+          <a href="#sobre" onclick="return acionarSobreDropdown(event);" id="menu-sobre" aria-haspopup="true" aria-expanded="false">SOBRE</a>
+          <div class="submenu-origens submenu-sobre">
+            <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; irParaComentariosInicio(event);">FALE COMIGO</a>
+          </div>
+        </div>
         <div class="busca-global-wrap">
           <span class="busca-global-icone" aria-hidden="true">⌕</span>
           <input type="search" id="busca-global" placeholder="Buscar em todo o site..." autocomplete="off" aria-label="Buscar em todo o site" oninput="buscarEmTodoSite()" onkeydown="if(event.key==='Escape')fecharBuscaGlobal()">
@@ -973,6 +1022,12 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <h2>MAIS FILMES</h2>
     <div id="arquivo-previa-lista" class="arquivo-previa-lista"></div>
     <a class="arquivo-previa-link" href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;">VER ARQUIVO COMPLETO →</a>
+  </section>
+
+    <section id="comentarios-inicio" class="comentarios-inicio">
+    <h2>FALE COMIGO</h2>
+    <p>Comentários, observações e sugestões sobre o site e os filmes são bem-vindos.</p>
+    <div data-disfora-comments></div>
   </section>
 
   <div class="centro">
@@ -1061,10 +1116,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <div id="midia-fisica-dados" class="dados-filme"></div>
     <div id="midia-fisica-carrossel" class="midia-carrossel" aria-label="Fotografias da edição em Blu-ray"></div>
     <div id="midia-fisica-texto" class="texto-critica"></div>
-    <section class="area-comentarios">
-      <div class="comentarios-titulo">COMENTÁRIOS</div>
-      <div class="disfora-container" data-disfora-comments></div>
-    </section>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarMidiaFisica()">← VOLTAR</a>
     </div>
@@ -1089,10 +1141,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <h2 id="lista-titulo" class="titulo-critica"></h2>
     <p id="lista-subtitulo" class="lista-intro"></p>
     <div id="lista-ranking" class="ranking-lista"></div>
-    <section class="area-comentarios">
-      <div class="comentarios-titulo">COMENTÁRIOS</div>
-      <div class="disfora-container" data-disfora-comments></div>
-    </section>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarPagina()">← VOLTAR</a>
     </div>
@@ -1111,10 +1160,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
     <div id="minimo-texto" class="texto-critica"></div>
 
-    <section class="area-comentarios">
-      <div class="comentarios-titulo">COMENTÁRIOS</div>
-      <div class="disfora-container" data-disfora-comments></div>
-    </section>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
 
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarMinimo()">← VOLTAR</a>
@@ -1149,10 +1195,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <div id="critica-texto" class="texto-critica"></div>
     <div id="critica-trailer"></div>
 
-    <section class="area-comentarios">
-      <div class="comentarios-titulo">COMENTÁRIOS</div>
-      <div class="disfora-container" data-disfora-comments></div>
-    </section>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
 
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarPagina()">← VOLTAR</a>
@@ -2275,6 +2318,48 @@ function fecharSubmenuDestaque(){
   const link = document.getElementById("menu-inicio");
   if (link) link.setAttribute("aria-expanded", "false");
   submenuDestaquePlaceholder = null;
+}
+
+function acionarSobreDropdown(event){
+  event.preventDefault();
+  const menu = document.querySelector(".menu-sobre-dropdown");
+  const link = document.getElementById("menu-sobre");
+  const submenu = menu && menu.querySelector(".submenu-sobre");
+  if(!menu || !link || !submenu) return false;
+  if(!window.matchMedia("(max-width: 800px)").matches){
+    menu.classList.toggle("aberto");
+    link.setAttribute("aria-expanded", menu.classList.contains("aberto") ? "true" : "false");
+    return false;
+  }
+  const aberto = menu.classList.contains("aberto");
+  menu.classList.toggle("aberto", !aberto);
+  link.setAttribute("aria-expanded", !aberto ? "true" : "false");
+  if(!aberto){
+    const rect = link.getBoundingClientRect();
+    submenu.style.display = "block";
+    submenu.style.position = "fixed";
+    submenu.style.top = Math.round(rect.bottom + 2) + "px";
+    submenu.style.left = Math.max(8, Math.round(rect.left)) + "px";
+    submenu.style.right = "auto";
+    submenu.style.width = "min(190px, calc(100vw - 16px))";
+    submenu.style.zIndex = "20001";
+  } else {
+    submenu.removeAttribute("style");
+  }
+  return false;
+}
+
+function irParaComentariosInicio(event){
+  if(event) event.preventDefault();
+  const menu = document.querySelector(".menu-sobre-dropdown");
+  const submenu = menu && menu.querySelector(".submenu-sobre");
+  if(menu) menu.classList.remove("aberto");
+  const link = document.getElementById("menu-sobre");
+  if(link) link.setAttribute("aria-expanded", "false");
+  if(submenu) submenu.removeAttribute("style");
+  mostrarPagina("inicio");
+  setTimeout(()=>document.getElementById("comentarios-inicio")?.scrollIntoView({behavior:"smooth"}),180);
+  return false;
 }
 
 function acionarDestaque(event){
