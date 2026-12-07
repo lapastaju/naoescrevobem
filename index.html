@@ -488,7 +488,7 @@ header{
 .busca-global-item small{display:block;color:#d0d0d0;font-family:Arial,sans-serif;font-size:.76rem;line-height:1.5}
 .busca-global-tipo{color:#aaa;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
 .busca-global-vazio{padding:14px;color:#ddd;font-family:Arial,sans-serif;font-size:.82rem}
-@media(max-width:800px){.menu-faixa{overflow:visible}.menu-faixa nav{min-width:0;width:max-content;max-width:none;padding:0 14px}.menu-faixa .menu-principal{width:max-content;min-width:760px;gap:0}.busca-global-wrap{flex-basis:205px;margin-left:14px}.busca-global-resultados{position:fixed;left:8px;right:8px;width:auto;max-width:none;max-height:55vh;overflow-x:hidden;z-index:20000}}
+@media(max-width:800px){.menu-faixa{overflow:visible}.menu-faixa nav{min-width:0;width:max-content;max-width:none;padding:0 14px}.menu-faixa .menu-principal{width:max-content;min-width:760px;gap:0}.busca-global-wrap{flex-basis:205px;margin-left:14px}.busca-global-resultados{position:absolute;top:calc(100% + 2px);left:0;right:auto;width:100%;min-width:0;max-width:none;max-height:28vh;overflow-y:auto;overflow-x:hidden;z-index:20000}}
 
 /* Comentários centralizados: um único espaço na página inicial. */
 .convite-comentarios{
@@ -983,8 +983,16 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 /* Apenas no celular: limita a lista de resultados para não ficar encoberta pelo teclado. */
 @media(max-width:800px){
   .busca-global-resultados{
+    position:absolute !important;
+    top:calc(100% + 2px) !important;
+    left:0 !important;
+    right:auto !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
     max-height:min(28vh,220px) !important;
     overflow-y:auto !important;
+    overflow-x:hidden !important;
     -webkit-overflow-scrolling:touch;
     overscroll-behavior:contain;
   }
