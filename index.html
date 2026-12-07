@@ -533,6 +533,25 @@ header{
   overflow-x:hidden;
   overscroll-behavior:contain;
   scrollbar-gutter:stable;
+  box-sizing:border-box;
+  padding-right:14px;
+  scrollbar-width:thin;
+  scrollbar-color:#b58a20 #17130b;
+}
+.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar{
+  width:10px;
+}
+.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar-track{
+  background:#17130b;
+  border-radius:10px;
+}
+.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar-thumb{
+  background:#b58a20;
+  border:2px solid #17130b;
+  border-radius:10px;
+}
+.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar-thumb:hover{
+  background:#d0a52e;
 }
 .comentarios-inicio [data-disfora-comments]{min-height:1px}
 @media(max-width:600px){
