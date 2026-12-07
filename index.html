@@ -979,25 +979,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 </style>
 
 
-<style id="ajuste-altura-resultados-busca-celular">
-/* Apenas no celular: limita a lista de resultados para não ficar encoberta pelo teclado. */
-@media(max-width:800px){
-  .busca-global-resultados{
-    position:absolute !important;
-    top:calc(100% + 2px) !important;
-    left:0 !important;
-    right:auto !important;
-    width:100% !important;
-    min-width:0 !important;
-    max-width:none !important;
-    max-height:min(28vh,220px) !important;
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
-  }
-}
-</style>
+
 </head>
 
 <body>
@@ -2651,21 +2633,18 @@ function buscarEmTodoSite(){
  }).join(""):`<div class="busca-global-vazio">Nenhum resultado encontrado.</div>`;
  painel.classList.add("aberto");
  if(window.matchMedia("(max-width:800px)").matches){
-   /* No celular, tira a lista de dentro da faixa de navegação rolável.
-      Assim o Safari não a recorta nem a deixa atrás do conteúdo da página. */
+   /* Mesmo comportamento já usado no submenu INFOS em celulares:
+      painel fixo fora da faixa rolável, com largura da tela e rolagem própria. */
    if(painel.parentElement!==document.body)document.body.appendChild(painel);
    const rect=campo.getBoundingClientRect();
-   const alturaViewport=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
-   const topo=Math.round(rect.bottom+4);
-   const espaco=Math.max(90,Math.floor(alturaViewport-topo-12));
    painel.style.position="fixed";
-   painel.style.top=topo+"px";
-   painel.style.left=Math.round(rect.left)+"px";
-   painel.style.right="auto";
-   painel.style.width=Math.round(rect.width)+"px";
+   painel.style.top=Math.round(rect.bottom+4)+"px";
+   painel.style.left="8px";
+   painel.style.right="8px";
+   painel.style.width="auto";
    painel.style.minWidth="0";
-   painel.style.maxWidth=Math.round(rect.width)+"px";
-   painel.style.maxHeight=Math.min(260,espaco)+"px";
+   painel.style.maxWidth="none";
+   painel.style.maxHeight="55vh";
    painel.style.overflowY="auto";
    painel.style.overflowX="hidden";
    painel.style.webkitOverflowScrolling="touch";
