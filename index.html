@@ -2810,12 +2810,10 @@ const midiasFisicas = [
 let indiceCarrosselMidia = 0;
 function moverCarrosselMidia(direcao){
   const trilho=document.querySelector(".midia-carrossel-trilho");
-  const contador=document.querySelector(".midia-carrossel-contador");
   if(!trilho)return;
   const total=trilho.children.length;
   indiceCarrosselMidia=(indiceCarrosselMidia+direcao+total)%total;
   trilho.style.transform=`translateX(-${indiceCarrosselMidia*100}%)`;
-  if(contador)contador.textContent=`${indiceCarrosselMidia+1} / ${total}`;
 }
 function abrirCartaFrankOz(){
   const modal=document.getElementById("carta-frank-oz-modal");
@@ -2839,12 +2837,10 @@ function abrirMidiaFisica(id, atualizarUrl = true){
     carrossel.innerHTML = item.fotos && item.fotos.length ? `
       <div class="midia-carrossel-janela"><div class="midia-carrossel-trilho">
         ${item.fotos.map((foto,i)=>`<figure class="midia-slide"><img src="${foto.src}" alt="${foto.alt}" loading="${i===0?'eager':'lazy'}"></figure>`).join("")}
-      </div></div>
-      <div class="midia-carrossel-controles">
-        <button type="button" onclick="moverCarrosselMidia(-1)" aria-label="Fotografia anterior">‹</button>
-        <span class="midia-carrossel-contador" aria-live="polite">1 / ${item.fotos.length}</span>
+      </div>
+      <div class="midia-carrossel-controles-lateral" aria-label="Navegar pelas fotografias">
         <button type="button" onclick="moverCarrosselMidia(1)" aria-label="Próxima fotografia">›</button>
-      </div>` : "";
+      </div></div>` : "";
     indiceCarrosselMidia = 0;
   }
   document.getElementById("midia-fisica-texto").innerHTML = item.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
@@ -3047,14 +3043,13 @@ carregarPeloEndereco();
 #pagina-midia-fisica .titulo-critica{margin-bottom:12px}
 #pagina-midia-fisica .dados-filme{margin-bottom:28px}
 .midia-carrossel{width:100%;max-width:780px;margin:0 auto 42px}
-.midia-carrossel-janela{width:100%;overflow:hidden;background:#050505;border:2px solid var(--yellow);box-sizing:border-box}
+.midia-carrossel-janela{width:100%;position:relative;overflow:hidden;background:#050505;border:2px solid var(--yellow);box-sizing:border-box}
 .midia-carrossel-trilho{display:flex;width:100%;transition:transform .35s ease}
 .midia-slide{flex:0 0 100%;width:100%;margin:0;display:flex;align-items:center;justify-content:center;background:#050505}
 .midia-slide img{display:block;width:100%;height:auto;aspect-ratio:3/2;max-height:620px;object-fit:cover;object-position:center 60%}
-.midia-carrossel-controles{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:12px}
-.midia-carrossel-controles button{width:38px;height:38px;border:1px solid var(--yellow);background:#080808;color:var(--yellow);font:32px/1 Arial,sans-serif;cursor:pointer}
-.midia-carrossel-controles button:hover{background:var(--yellow);color:#000}
-.midia-carrossel-contador{color:var(--gray);font:.78rem "Courier New",monospace}
+.midia-carrossel-controles-lateral{position:absolute;top:0;right:0;bottom:0;width:42px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:28%;box-sizing:border-box;background:rgba(212,161,34,.38);border-left:1px solid rgba(212,161,34,.55);}
+.midia-carrossel-controles-lateral button{flex:0 0 48px;border:0;background:transparent;color:#fff;font:34px/1 Arial,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.8);cursor:pointer;transition:background .2s ease,color .2s ease}
+.midia-carrossel-controles-lateral button:hover,.midia-carrossel-controles-lateral button:focus-visible{background:rgba(212,161,34,.55);color:#fff;outline:1px solid rgba(255,255,255,.7);outline-offset:-3px}
 #midia-fisica-texto .midia-subtitulo{font-family:"Courier New",monospace;color:#ddd;font-style:italic;margin-bottom:30px}
 #midia-fisica-texto .midia-intertitulo{color:var(--yellow);font-family:Arial,sans-serif;font-size:1.2rem;line-height:1.2;margin:38px 0 18px}
 #midia-fisica-texto a{color:var(--yellow);text-decoration:none;border-bottom:1px solid rgba(212,161,34,.65)}
