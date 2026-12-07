@@ -2600,7 +2600,7 @@ function normalizarBuscaGlobal(valor){
 function buscarEmTodoSite(){
  const campo=document.getElementById("busca-global"),painel=document.getElementById("busca-global-resultados");if(!campo||!painel)return;
  const termo=normalizarBuscaGlobal(campo.value);
- if(termo.length<4){painel.innerHTML="";painel.classList.remove("aberto");painel.removeAttribute("style");return;}
+ if(!termo){painel.innerHTML="";painel.classList.remove("aberto");return;}
  const porTitulo=[],porConteudo=[];
  function adicionar(tipo,item,titulo,sub,conteudo){
    const tituloNormalizado=normalizarBuscaGlobal(titulo);
