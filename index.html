@@ -49,8 +49,6 @@ nav a:hover,nav a.ativo{color:var(--yellow)}
 .menu-destaque:hover .submenu-origens,
 .menu-destaque.aberto .submenu-origens{display:block}
 .menu-destaque.recolhido .submenu-origens{display:none !important}
-
-
 .menu-principal .submenu-origens a{display:block;border:0;padding:9px 15px;color:var(--white);font-size:.76rem;letter-spacing:.5px}
 .menu-principal .submenu-origens a:hover,.menu-principal .submenu-origens a:focus{color:var(--yellow)}
 
@@ -191,6 +189,8 @@ footer{
 
 .sobre-texto p{margin:0 0 28px}
 .sobre-texto .assinatura-sobre{margin-top:52px;margin-bottom:0;color:var(--yellow)}
+.sobre-texto .email-sobre{margin-top:4px;margin-bottom:0;font-size:.92em}
+.sobre-texto .email-sobre{color:var(--gray)}
 
 
 .sobre-texto p:not(.assinatura-sobre){
@@ -527,32 +527,6 @@ header{
   font-size:.78rem;
   margin:0 0 20px;
 }
-.comentarios-inicio .disfora-scroll-area{
-  max-height:550px;
-  overflow-y:auto;
-  overflow-x:hidden;
-  overscroll-behavior:contain;
-  scrollbar-gutter:stable;
-  box-sizing:border-box;
-  padding-right:14px;
-  scrollbar-width:thin;
-  scrollbar-color:#b58a20 #17130b;
-}
-.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar{
-  width:10px;
-}
-.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar-track{
-  background:#17130b;
-  border-radius:10px;
-}
-.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar-thumb{
-  background:#b58a20;
-  border:2px solid #17130b;
-  border-radius:10px;
-}
-.comentarios-inicio .disfora-scroll-area::-webkit-scrollbar-thumb:hover{
-  background:#d0a52e;
-}
 .comentarios-inicio [data-disfora-comments]{min-height:1px}
 @media(max-width:600px){
   .convite-comentarios{font-size:.7rem;margin:34px auto 24px}
@@ -562,9 +536,6 @@ header{
   <meta name="disfora-site-verification" content="bfd05613769b1341d60fe7afbf3e0fde">
   <script src="https://disfora.com/public/disfora.js" async data-floating-button="false"></script>
 <style>
-.area-comentarios{margin-top:52px;padding-top:22px;border-top:1px solid #2a2a2a}
-.area-comentarios .comentarios-titulo{color:var(--yellow);font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;margin:0 0 18px}
-.area-comentarios .disfora-container{min-height:1px}
 
 /* Alteração única: bordas finas nos dois banners de EM BREVE */
 .em-breve img{
@@ -1017,12 +988,13 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
         <a href="#minimos-obvios" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('minimos-obvios'); return false;" id="menu-minimos-obvios">MÍNIMOS ÓBVIOS</a>
         <a href="#midia-fisica" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('midia-fisica'); return false;" id="menu-midia-fisica">MÍDIA FÍSICA</a>
         <a href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;" id="menu-arquivo">ARQUIVO</a>
-        <div class="menu-destaque menu-sobre-dropdown">
-          <a href="#sobre" onclick="return acionarSobreDropdown(event);" id="menu-sobre" aria-haspopup="true" aria-expanded="false">SOBRE</a>
-          <div class="submenu-origens submenu-sobre">
+        <div class="menu-destaque menu-infos-dropdown">
+          <a href="#infos" onclick="return acionarInfosDropdown(event);" id="menu-infos" aria-haspopup="true" aria-expanded="false">INFOS</a>
+          <div class="submenu-origens submenu-infos">
+            <a href="#sobre" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; fecharSubmenuInfos(); mostrarPagina('sobre'); return false;" id="menu-sobre">SOBRE</a>
             <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; irParaComentariosInicio(event);">FALE COMIGO</a>
             <a href="https://www.instagram.com/nao.escrevobem/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-            <a href="mailto:lapastaju@gmail.com">CONTATO</a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lapastaju%40gmail.com" target="_blank" rel="noopener noreferrer">CONTATO</a>
           </div>
         </div>
         <div class="busca-global-wrap">
@@ -1052,12 +1024,10 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <a class="arquivo-previa-link" href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;">VER ARQUIVO COMPLETO →</a>
   </section>
 
-    <section id="comentarios-inicio" class="comentarios-inicio">
+  <section id="comentarios-inicio" class="comentarios-inicio">
     <h2>FALE COMIGO</h2>
     <p>Comentários, observações e sugestões sobre o site e os filmes são bem-vindos.</p>
-    <div class="disfora-scroll-area">
-      <div data-disfora-comments></div>
-    </div>
+    <div data-disfora-comments></div>
   </section>
 
   <div class="centro">
@@ -1146,7 +1116,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <div id="midia-fisica-dados" class="dados-filme"></div>
     <div id="midia-fisica-carrossel" class="midia-carrossel" aria-label="Fotografias da edição em Blu-ray"></div>
     <div id="midia-fisica-texto" class="texto-critica"></div>
-    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio">Deixe sua mensagem na página inicial</a>.</p>
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarMidiaFisica()">← VOLTAR</a>
     </div>
@@ -1171,7 +1141,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <h2 id="lista-titulo" class="titulo-critica"></h2>
     <p id="lista-subtitulo" class="lista-intro"></p>
     <div id="lista-ranking" class="ranking-lista"></div>
-    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio">Deixe sua mensagem na página inicial</a>.</p>
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarPagina()">← VOLTAR</a>
     </div>
@@ -1189,8 +1159,8 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     </div>
 
     <div id="minimo-texto" class="texto-critica"></div>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio">Deixe sua mensagem na página inicial</a>.</p>
 
-    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
 
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarMinimo()">← VOLTAR</a>
@@ -1213,6 +1183,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <p>Não escrevo bem, mas escrevo desde que me lembro. E a escrita ensina, no próprio exercício, que, para escrever melhor que ontem, é preciso escrever mais hoje. E melhor amanhã.</p>
 
     <p class="assinatura-sobre">Egídio La Pasta Jr | RJ | Brasil</p>
+    <p class="email-sobre">lapastaju@gmail.com</p>
   </div>
 </section>
 
@@ -1224,8 +1195,8 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <img id="critica-imagem" class="imagem-critica" src="" alt="">
     <div id="critica-texto" class="texto-critica"></div>
     <div id="critica-trailer"></div>
+    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio">Deixe sua mensagem na página inicial</a>.</p>
 
-    <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('inicio'); setTimeout(()=>document.getElementById('comentarios-inicio')?.scrollIntoView({behavior:'smooth'}),120); return false;">Deixe sua mensagem na página inicial</a>.</p>
 
     <div class="navegacao-critica">
       <a class="botao" onclick="voltarPagina()">← VOLTAR</a>
@@ -1240,7 +1211,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
   <div class="redes">
     <a href="https://www.instagram.com/nao.escrevobem/" target="_blank" rel="noopener noreferrer">◎ INSTAGRAM</a>
     <span class="separador">|</span>
-    <a href="mailto:lapastaju@gmail.com">✉ CONTATO</a>
+    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lapastaju%40gmail.com" target="_blank" rel="noopener noreferrer">✉ CONTATO</a>
   </div>
   <div class="copyright-site">© 2026 Não Escrevo Bem. Todos os direitos reservados.</div>
   <div style="display:flex;justify-content:center;align-items:center;margin-top:12px;min-height:18px">
@@ -2350,48 +2321,6 @@ function fecharSubmenuDestaque(){
   submenuDestaquePlaceholder = null;
 }
 
-function acionarSobreDropdown(event){
-  event.preventDefault();
-  const menu = document.querySelector(".menu-sobre-dropdown");
-  const link = document.getElementById("menu-sobre");
-  const submenu = menu && menu.querySelector(".submenu-sobre");
-  if(!menu || !link || !submenu) return false;
-  if(!window.matchMedia("(max-width: 800px)").matches){
-    menu.classList.toggle("aberto");
-    link.setAttribute("aria-expanded", menu.classList.contains("aberto") ? "true" : "false");
-    return false;
-  }
-  const aberto = menu.classList.contains("aberto");
-  menu.classList.toggle("aberto", !aberto);
-  link.setAttribute("aria-expanded", !aberto ? "true" : "false");
-  if(!aberto){
-    const rect = link.getBoundingClientRect();
-    submenu.style.display = "block";
-    submenu.style.position = "fixed";
-    submenu.style.top = Math.round(rect.bottom + 2) + "px";
-    submenu.style.left = Math.max(8, Math.round(rect.left)) + "px";
-    submenu.style.right = "auto";
-    submenu.style.width = "min(190px, calc(100vw - 16px))";
-    submenu.style.zIndex = "20001";
-  } else {
-    submenu.removeAttribute("style");
-  }
-  return false;
-}
-
-function irParaComentariosInicio(event){
-  if(event) event.preventDefault();
-  const menu = document.querySelector(".menu-sobre-dropdown");
-  const submenu = menu && menu.querySelector(".submenu-sobre");
-  if(menu) menu.classList.remove("aberto");
-  const link = document.getElementById("menu-sobre");
-  if(link) link.setAttribute("aria-expanded", "false");
-  if(submenu) submenu.removeAttribute("style");
-  mostrarPagina("inicio");
-  setTimeout(()=>document.getElementById("comentarios-inicio")?.scrollIntoView({behavior:"smooth"}),180);
-  return false;
-}
-
 function acionarDestaque(event){
   const menu = document.querySelector(".menu-destaque");
   const link = document.getElementById("menu-inicio");
@@ -2431,6 +2360,70 @@ function acionarDestaque(event){
   submenu.style.zIndex = "10000";
   menu.classList.add("aberto");
   link.setAttribute("aria-expanded", "true");
+  return false;
+}
+
+let submenuInfosPlaceholder = null;
+
+function fecharSubmenuInfos(){
+  const menu = document.querySelector(".menu-infos-dropdown");
+  const submenu = document.querySelector(".submenu-infos");
+  if (submenu && submenuInfosPlaceholder && submenuInfosPlaceholder.parentNode) {
+    submenuInfosPlaceholder.parentNode.insertBefore(submenu, submenuInfosPlaceholder);
+    submenuInfosPlaceholder.remove();
+  }
+  if (submenu) {
+    submenu.classList.remove("submenu-origens-menu-flutuante");
+    submenu.removeAttribute("style");
+  }
+  if (menu) menu.classList.remove("aberto");
+  const link = document.getElementById("menu-infos");
+  if (link) link.setAttribute("aria-expanded", "false");
+  submenuInfosPlaceholder = null;
+}
+
+function acionarInfosDropdown(event){
+  const menu = document.querySelector(".menu-infos-dropdown");
+  const link = document.getElementById("menu-infos");
+  if (!menu || !link) return false;
+
+  event.preventDefault();
+  mostrarPagina("inicio");
+
+  /* No desktop, o submenu permanece controlado pelo hover, como CATEGORIAS. */
+  if (!window.matchMedia("(max-width: 800px)").matches) return false;
+
+  if (menu.classList.contains("aberto")) {
+    fecharSubmenuInfos();
+    return false;
+  }
+
+  const submenu = menu.querySelector(".submenu-infos");
+  if (!submenu) return false;
+
+  const rect = link.getBoundingClientRect();
+  submenuInfosPlaceholder = document.createComment("posição original do submenu INFOS");
+  submenu.parentNode.insertBefore(submenuInfosPlaceholder, submenu);
+  document.body.appendChild(submenu);
+  submenu.classList.add("submenu-origens-menu-flutuante");
+  submenu.style.display = "block";
+  submenu.style.position = "fixed";
+  submenu.style.top = Math.round(rect.bottom + 2) + "px";
+  submenu.style.left = Math.max(8, Math.round(rect.left)) + "px";
+  submenu.style.right = "auto";
+  submenu.style.width = "min(190px, calc(100vw - 16px))";
+  submenu.style.maxHeight = "none";
+  submenu.style.overflow = "visible";
+  submenu.style.zIndex = "10000";
+  menu.classList.add("aberto");
+  link.setAttribute("aria-expanded", "true");
+  return false;
+}
+
+function irParaComentariosInicio(event){
+  if (event) event.preventDefault();
+  mostrarPagina("inicio");
+  setTimeout(() => document.getElementById("comentarios-inicio")?.scrollIntoView({behavior:"smooth"}), 180);
   return false;
 }
 
