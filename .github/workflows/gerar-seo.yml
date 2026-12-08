@@ -2,98 +2,267 @@ name: Gerar paginas SEO e Sitemap
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
     paths:
-      - 'index.html'
+      - "index.html"
+      - ".github/workflows/gerar-seo.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-seo:
+  gerar-seo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Gerar paginas e sitemap
+          node-version: "20"
+
+      - name: Gerar paginas estaticas e sitemap.xml
         run: |
-          node -e '
+          node - <<'EOF'
           const fs = require("fs");
           const path = require("path");
           const vm = require("vm");
 
+          const siteUrl = "https://naoescrevobem.com.br";
           const html = fs.readFileSync("index.html", "utf8");
-          const match = html.match(/const\s+filmes\s*=\s*(\[[\s\S]*?\n\]);/);
-          if (!match) throw new Error("Array filmes nao encontrado");
 
-          const filmes = vm.runInNewContext(match[1]);
-          const urls = ["https://naoescrevobem.com.br/"];
+          function extrairArray(nomeArray) {
+            const marcador = `const ${nomeArray} = [`;
+            const inicio = html.indexOf(marcador);
+            if (inicio === -1) {
+              throw new Error(`Nao encontrei "${marcador}" no index.html.`);
+            }
+            const colcheteInicial = html.indexOf("[", inicio);
+            let profundidade = 0;
+            let fim = -1;
+            let aspas = null;
+            let escape = false;
 
-          const esc = (s = "") => String(s)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
+            for (let i = colcheteInicial; i < html.length; i++) {
+              const ch = html[i];
+              if (escape) {
+                escape = false;
+                continue;
+              }
+              if (ch === "\\") {
+                escape = true;
+                continue;
+              }
+              if (aspas) {
+                if (ch === aspas) aspas = null;
+                continue;
+              }
+              if (ch === "'" || ch === '"' || ch === "`") {
+                aspas = ch;
+                continue;
+              }
+              if (ch === "[") profundidade++;
+              else if (ch === "]") {
+                profundidade--;
+                if (profundidade === 0) {
+                  fim = i;
+                  break;
+                }
+              }
+            }
 
-          for (const f of filmes) {
-            if (!f.id || !f.titulo) continue;
-            const dir = path.join("filmes", f.id);
-            fs.mkdirSync(dir, { recursive: true });
+            if (fim === -1) {
+              throw new Error(`Nao encontrei o fechamento de "${nomeArray}" no index.html.`);
+            }
 
-            const textoLimpo = (f.texto || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-            const desc = esc(textoLimpo.slice(0, 155).replace(/\s+\S*$/, "") || `${f.titulo} — Não Escrevo Bem`);
-            const tituloOrig = f.tituloOriginalCritica || f.tituloOriginal;
-            const meta = [tituloOrig, f.diretor, f.ano].filter(Boolean).join(" | ");
-            const imgSrc = /^https?:\/\//i.test(f.imagem || "") ? f.imagem : `../../${f.imagem}`;
+            const codigoArray = html.slice(colcheteInicial, fim + 1);
+            return vm.runInNewContext(`(${codigoArray})`);
+          }
 
-            const page = `<!DOCTYPE html>
+          const filmes = extrairArray("filmes");
+          const minimosObvios = extrairArray("minimosObvios");
+          const midiasFisicas = extrairArray("midiasFisicas");
+
+          function limparTexto(valor) {
+            return String(valor || "")
+              .replace(/<[^>]*>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function escaparHtml(valor) {
+            return String(valor || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;");
+          }
+
+          function escaparXml(valor) {
+            return String(valor || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&apos;");
+          }
+
+          function resolverImagem(img) {
+            if (!img) return `${siteUrl}/camera-header-meio-termo.png`;
+            if (/^https?:\/\//i.test(img)) return img;
+            return `${siteUrl}/${String(img).replace(/^\/+/, "")}`;
+          }
+
+          function montarDescricao(textoBruto, fallback) {
+            const limpo = limparTexto(textoBruto);
+            if (!limpo) return fallback;
+            if (limpo.length <= 155) return limpo;
+            return limpo.slice(0, 155).replace(/\s+\S*$/, "") + "...";
+          }
+
+          function escreverPagina({ pastaBase, id, titulo, descricao, imagem, urlCanonico, cabecalhoMeta, corpoHtml }) {
+            const dirDestino = path.join(pastaBase, id);
+            fs.mkdirSync(dirDestino, { recursive: true });
+
+            const tituloPagina = `${titulo} — Não Escrevo Bem`;
+            const imgUrl = resolverImagem(imagem);
+
+            const paginaHtml = `<!DOCTYPE html>
           <html lang="pt-BR">
           <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>${esc(f.titulo)} (${esc(f.ano)}) — Não Escrevo Bem</title>
-          <meta name="description" content="${desc}">
-          <link rel="canonical" href="https://naoescrevobem.com.br/filmes/${esc(f.id)}/">
+          <title>${escaparHtml(tituloPagina)}</title>
+          <meta name="description" content="${escaparHtml(descricao)}">
+          <link rel="canonical" href="${escaparHtml(urlCanonico)}">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="${escaparHtml(tituloPagina)}">
+          <meta property="og:description" content="${escaparHtml(descricao)}">
+          <meta property="og:image" content="${escaparHtml(imgUrl)}">
+          <meta property="og:url" content="${escaparHtml(urlCanonico)}">
           <style>
-            body{background:#070707;color:#f5f5f0;font-family:Georgia,"Times New Roman",serif;line-height:1.8;margin:0;padding:32px 20px 60px}
-            .wrap{max-width:780px;margin:0 auto}
-            .topo{margin-bottom:28px;border-bottom:2px solid #D4A122;padding-bottom:14px}
-            .topo a{color:#D4A122;text-decoration:none;font-family:Arial,sans-serif;font-size:.85rem;letter-spacing:1px}
-            .tag{color:#D4A122;font-family:"Courier New",monospace;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
-            h1{color:#D4A122;font-family:Arial,sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:8px 0 10px}
-            .meta{color:#ccc;font-family:"Courier New",monospace;font-size:.9rem;margin-bottom:24px}
-            .capa{display:block;max-width:100%;max-height:460px;object-fit:contain;border:3px solid #D4A122;margin:0 auto 28px}
-            .texto p{margin:0 0 22px;text-align:justify}
-            .rodape{margin-top:36px;padding-top:18px;border-top:1px solid #2a2a2a;font-family:"Courier New",monospace;font-size:.85rem;color:#aaa}
-            .rodape a{color:#D4A122}
+          body{background:#070707;color:#f5f5f0;font-family:Georgia,"Times New Roman",serif;max-width:860px;margin:0 auto;padding:36px 22px 70px;line-height:1.75}
+          a{color:#D4A122;text-decoration:none}
+          a:hover{text-decoration:underline}
+          .topo{margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid #D4A122;font-family:Arial,sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+          .meta{font-family:"Courier New",monospace;font-size:.92rem;color:#ccc;margin-bottom:22px}
+          h1{color:#D4A122;font-family:Arial,sans-serif;font-size:2rem;line-height:1.15;margin-bottom:12px}
+          .foto{display:block;max-width:100%;max-height:460px;margin:0 auto 28px;border:3px solid #D4A122}
+          .texto{border-left:4px solid #D4A122;padding-left:22px}
+          .texto p{margin-bottom:20px}
+          .rodape{margin-top:42px;padding-top:18px;border-top:1px solid #2a2a2a;font-family:Arial,sans-serif;font-size:.9rem}
           </style>
           </head>
           <body>
-            <div class="wrap">
-              <div class="topo"><a href="https://naoescrevobem.com.br/">← VOLTAR PARA NÃO ESCREVO BEM</a></div>
-              <div class="tag">${esc(f.origem || "ANOTAÇÃO")}</div>
-              <h1>${esc(f.titulo)}</h1>
-              <div class="meta">${esc(meta)}</div>
-              <img class="capa" src="${esc(imgSrc)}" alt="${esc(f.titulo)}">
-              <article class="texto">${f.texto || ""}</article>
-              <div class="rodape">Texto: Egídio La Pasta Junior. · <a href="https://naoescrevobem.com.br/?filme=${esc(f.id)}">Ver na versão interativa do site</a></div>
-            </div>
+          <div class="topo"><a href="${siteUrl}/">NÃO ESCREVO BEM</a></div>
+          <article>
+          <h1>${escaparHtml(titulo)}</h1>
+          <div class="meta">${escaparHtml(cabecalhoMeta)}</div>
+          ${imgUrl ? `<img class="foto" src="${escaparHtml(imgUrl)}" alt="${escaparHtml(titulo)}">` : ""}
+          <div class="texto">${corpoHtml}</div>
+          </article>
+          <div class="rodape"><a href="${escaparHtml(urlCanonico)}">Ver no site interativo →</a></div>
           </body>
-          </html>`;
+          </html>
+          `;
 
-            fs.writeFileSync(path.join(dir, "index.html"), page, "utf8");
-            urls.push(`https://naoescrevobem.com.br/filmes/${f.id}/`);
+            fs.writeFileSync(path.join(dirDestino, "index.html"), paginaHtml, "utf8");
+            return `${siteUrl}/${pastaBase}/${id}/`;
           }
 
-          const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
-          fs.writeFileSync("sitemap.xml", sitemap, "utf8");
-          '
-      - name: Salvar paginas geradas
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add filmes sitemap.xml
-          git diff --staged --quiet || git commit -m "Atualiza paginas SEO e sitemap"
-          git push
+          const urlsSitemap = [
+            `${siteUrl}/`,
+            `${siteUrl}/#minimos-obvios`,
+            `${siteUrl}/#midia-fisica`
+          ];
+
+          for (const filme of filmes) {
+            if (!filme || !filme.id || filme.arquivado === false) continue;
+            const urlDinamico = `${siteUrl}/?filme=${encodeURIComponent(filme.id)}`;
+            const meta = [
+              filme.origem,
+              filme.tituloOriginal ? `Título original: ${filme.tituloOriginal}` : "",
+              filme.diretor ? `Direção: ${filme.diretor}` : "",
+              filme.ano ? `Ano: ${filme.ano}` : ""
+            ].filter(Boolean).join(" | ");
+
+            const urlEstatico = escreverPagina({
+              pastaBase: "filmes",
+              id: filme.id,
+              titulo: filme.titulo,
+              descricao: montarDescricao(filme.texto, `${filme.titulo} — crítica de cinema em Não Escrevo Bem.`),
+              imagem: filme.imagem,
+              urlCanonico: urlDinamico,
+              cabecalhoMeta: meta,
+              corpoHtml: filme.texto || ""
+            });
+            urlsSitemap.push(urlEstatico);
+          }
+
+          for (const minimo of minimosObvios) {
+            if (!minimo || !minimo.id) continue;
+            const urlDinamico = `${siteUrl}/?minimo=${encodeURIComponent(minimo.id)}`;
+            const meta = [
+              "Mínimos Óbvios",
+              minimo.diretor ? `Referência: ${minimo.diretor}` : ""
+            ].filter(Boolean).join(" | ");
+
+            const destaqueHtml = minimo.destaque
+              ? `<p><em>${escaparHtml(minimo.destaque)}</em></p>`
+              : "";
+
+            const urlEstatico = escreverPagina({
+              pastaBase: "minimos-obvios",
+              id: minimo.id,
+              titulo: minimo.titulo,
+              descricao: montarDescricao(minimo.destaque || minimo.texto, `${minimo.titulo} — Mínimos Óbvios em Não Escrevo Bem.`),
+              imagem: minimo.imagem,
+              urlCanonico: urlDinamico,
+              cabecalhoMeta: meta,
+              corpoHtml: destaqueHtml + (minimo.texto || "")
+            });
+            urlsSitemap.push(urlEstatico);
+          }
+
+          for (const midia of midiasFisicas) {
+            if (!midia || !midia.id) continue;
+            const urlDinamico = `${siteUrl}/?midia=${encodeURIComponent(midia.id)}`;
+            const fotoPrincipal = Array.isArray(midia.fotos) && midia.fotos.length > 0
+              ? midia.fotos[0].src
+              : "";
+
+            const urlEstatico = escreverPagina({
+              pastaBase: "midia-fisica",
+              id: midia.id,
+              titulo: midia.titulo,
+              descricao: montarDescricao(midia.texto, `${midia.titulo} — Mídia Física em Não Escrevo Bem.`),
+              imagem: fotoPrincipal,
+              urlCanonico: urlDinamico,
+              cabecalhoMeta: midia.dados || "Mídia Física",
+              corpoHtml: midia.texto || ""
+            });
+            urlsSitemap.push(urlEstatico);
+          }
+
+          const urlsUnicas = [...new Set(urlsSitemap)];
+          const hoje = new Date().toISOString().slice(0, 10);
+          const xml =
+            `<?xml version="1.0" encoding="UTF-8"?>\n` +
+            `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+            urlsUnicas
+              .map(
+                (loc) =>
+                  `  <url>\n` +
+                  `    <loc>${escaparXml(loc)}</loc>\n` +
+                  `    <lastmod>${hoje}</lastmod>\n` +
+                  `  </url>`
+              )
+              .join("\n") +
+            `\n</urlset>\n`;
+
+          fs.writeFileSync("sitemap.xml", xml, "utf8");
+          console.log(`Geradas ${urlsUnicas.length} URLs no sitemap.xml.`);
+          EOF
