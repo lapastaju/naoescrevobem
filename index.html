@@ -3048,13 +3048,40 @@ window.addEventListener("popstate", carregarPeloEndereco);
 window.addEventListener("hashchange", carregarPeloEndereco);
 
 /* Google Analytics: registra também as navegações internas do site.
-   O carregamento inicial já é registrado pela configuração padrão do gtag. */
+   Converte parâmetros e abas em caminhos limpos para aparecerem separados nos relatórios. */
+function obterCaminhoAnalytics(){
+  const params = new URLSearchParams(window.location.search);
+  const filme = params.get("filme");
+  const minimo = params.get("minimo");
+  const midia = params.get("midia");
+  const lista = params.get("lista");
+  const categoria = params.get("categoria");
+
+  if(filme) return `/filme/${encodeURIComponent(filme)}`;
+  if(minimo) return `/minimos-obvios/${encodeURIComponent(minimo)}`;
+  if(midia) return `/midia-fisica/${encodeURIComponent(midia)}`;
+  if(lista) return `/listas/${encodeURIComponent(lista)}`;
+  if(categoria) return `/categoria/${encodeURIComponent(categoria)}`;
+
+  const hashLimpo = (window.location.hash || "").replace(/^#/, "").trim();
+  if(hashLimpo) return `/${hashLimpo}`;
+
+  return "/";
+}
+
+let ultimoCaminhoAnalytics = null;
+
 function registrarVisualizacaoInterna(){
   if(typeof gtag !== "function") return;
+  const caminho = obterCaminhoAnalytics();
+  const chaveAtual = `${caminho}|${document.title}`;
+  if(chaveAtual === ultimoCaminhoAnalytics) return;
+  ultimoCaminhoAnalytics = chaveAtual;
+
   gtag("event", "page_view", {
     page_title: document.title,
     page_location: window.location.href,
-    page_path: window.location.pathname + window.location.search + window.location.hash
+    page_path: caminho
   });
 }
 
@@ -3185,4 +3212,3 @@ carregarPeloEndereco();
 
 </body>
 </html>
-
