@@ -1,0 +1,99 @@
+name: Gerar paginas SEO e Sitemap
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+
+permissions:
+  contents: write
+
+jobs:
+  build-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Gerar paginas e sitemap
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const vm = require("vm");
+
+          const html = fs.readFileSync("index.html", "utf8");
+          const match = html.match(/const\s+filmes\s*=\s*(\[[\s\S]*?\n\]);/);
+          if (!match) throw new Error("Array filmes nao encontrado");
+
+          const filmes = vm.runInNewContext(match[1]);
+          const urls = ["https://naoescrevobem.com.br/"];
+
+          const esc = (s = "") => String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
+          for (const f of filmes) {
+            if (!f.id || !f.titulo) continue;
+            const dir = path.join("filmes", f.id);
+            fs.mkdirSync(dir, { recursive: true });
+
+            const textoLimpo = (f.texto || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+            const desc = esc(textoLimpo.slice(0, 155).replace(/\s+\S*$/, "") || `${f.titulo} — Não Escrevo Bem`);
+            const tituloOrig = f.tituloOriginalCritica || f.tituloOriginal;
+            const meta = [tituloOrig, f.diretor, f.ano].filter(Boolean).join(" | ");
+            const imgSrc = /^https?:\/\//i.test(f.imagem || "") ? f.imagem : `../../${f.imagem}`;
+
+            const page = `<!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>${esc(f.titulo)} (${esc(f.ano)}) — Não Escrevo Bem</title>
+          <meta name="description" content="${desc}">
+          <link rel="canonical" href="https://naoescrevobem.com.br/filmes/${esc(f.id)}/">
+          <style>
+            body{background:#070707;color:#f5f5f0;font-family:Georgia,"Times New Roman",serif;line-height:1.8;margin:0;padding:32px 20px 60px}
+            .wrap{max-width:780px;margin:0 auto}
+            .topo{margin-bottom:28px;border-bottom:2px solid #D4A122;padding-bottom:14px}
+            .topo a{color:#D4A122;text-decoration:none;font-family:Arial,sans-serif;font-size:.85rem;letter-spacing:1px}
+            .tag{color:#D4A122;font-family:"Courier New",monospace;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+            h1{color:#D4A122;font-family:Arial,sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:8px 0 10px}
+            .meta{color:#ccc;font-family:"Courier New",monospace;font-size:.9rem;margin-bottom:24px}
+            .capa{display:block;max-width:100%;max-height:460px;object-fit:contain;border:3px solid #D4A122;margin:0 auto 28px}
+            .texto p{margin:0 0 22px;text-align:justify}
+            .rodape{margin-top:36px;padding-top:18px;border-top:1px solid #2a2a2a;font-family:"Courier New",monospace;font-size:.85rem;color:#aaa}
+            .rodape a{color:#D4A122}
+          </style>
+          </head>
+          <body>
+            <div class="wrap">
+              <div class="topo"><a href="https://naoescrevobem.com.br/">← VOLTAR PARA NÃO ESCREVO BEM</a></div>
+              <div class="tag">${esc(f.origem || "ANOTAÇÃO")}</div>
+              <h1>${esc(f.titulo)}</h1>
+              <div class="meta">${esc(meta)}</div>
+              <img class="capa" src="${esc(imgSrc)}" alt="${esc(f.titulo)}">
+              <article class="texto">${f.texto || ""}</article>
+              <div class="rodape">Texto: Egídio La Pasta Junior. · <a href="https://naoescrevobem.com.br/?filme=${esc(f.id)}">Ver na versão interativa do site</a></div>
+            </div>
+          </body>
+          </html>`;
+
+            fs.writeFileSync(path.join(dir, "index.html"), page, "utf8");
+            urls.push(`https://naoescrevobem.com.br/filmes/${f.id}/`);
+          }
+
+          const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
+          fs.writeFileSync("sitemap.xml", sitemap, "utf8");
+          '
+      - name: Salvar paginas geradas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add filmes sitemap.xml
+          git diff --staged --quiet || git commit -m "Atualiza paginas SEO e sitemap"
+          git push
