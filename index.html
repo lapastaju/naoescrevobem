@@ -1262,6 +1262,40 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "o-sertao-das-nossas-memorias",
+    ordemArquivo: -4,
+    arquivado: true,
+    destaque: false,
+    origem: "CIRCUITO",
+    titulo: "O Sertão das Nossas Memórias",
+    diretor: "Lúcia Murat",
+    ano: 2026,
+    imagem: "imagens/o-sertao-das-nossas-memorias.webp",
+    trailer: "https://www.youtube.com/embed/JflD0khchsI",
+    texto: `
+      <p>‘Que bom te ver viva’, primeiro longa da Lúcia Murat é um filme que eu devo ter visto umas três vezes. Atualmente está no catálogo do Brasilianas. Revi alguns trechos antes de ver seu novo documentário e voltei a eles depois, antes de começar esta escrita. Me lembrei da Irene Ravache em dois momentos que sempre caberão na obra da Lúcia: ela diz que é preciso trocar as perguntas. De ‘por que sobrevivemos’ para ‘como sobrevivemos’? E eu acredito que ‘O Sertão das Nossas Memórias’ revele um pouco sobre como é importante se utilizar da lembrança como documento histórico, registro de um tempo com dores e perdas profundas, pouco falado, pouco noticiado, pouco explorado. Mas que revela um passado muito próximo, com sobreviventes em plena produção.</p>
+
+      <p>Quase quatro décadas depois, a diretora volta a ocupar um lugar muito particular diante da própria história. A viagem reúne os antigos companheiros Paulo Jabur e João Lopes Salgado, também sobreviventes da repressão, num percurso que atravessa o país em direção às cidades de Pintada e Brotas de Macaúbas. Ali, em 1971, foram assassinados Lamarca e Zequinha. O deslocamento permite confrontar as lembranças daqueles que participaram da resistência com a maneira como a população local preservou os acontecimentos e construiu sua própria relação com os dois militantes. Mas a viagem não se limita à recuperação de acontecimentos históricos. Existe também uma tentativa de compreender o que permaneceu entre eles, o que o tempo modificou e o que ainda consegue ser compartilhado.</p>
+
+      <p>A presença da diretora como personagem modifica a natureza desse encontro. Ela não conduz somente uma investigação sobre o passado de outros personagens. O filme abre com Lúcia caminhando com sua mala, Chico Buarque nas alturas, ao som de “Apesar de Você”. Participa das conversas, das lembranças e das dificuldades de retornar a lugares que atravessaram sua juventude. Ao lado de Paulo Jabur e João Lopes Salgado encontra uma maneira de dividir a experiência, com muita delicadeza, mostra-se aberta ao diálogo e ciente de que o objetivo não é alcançar uma memória única. Há alguns momentos em que ela deixa escapar um “disso eu não sabia”, porque compreende que cada um carrega sua própria relação com os acontecimentos, suas lembranças e suas lacunas.</p>
+
+      <p>Tudo isso na estrada. Num road movie. Serelepes. Os três estão agora por volta dos 80 anos. O documentário acompanha os deslocamentos em dois carros e permite que as lembranças aflorem durante o percurso. Existe uma intimidade que nasce da convivência. As conversas e as reflexões não obedecem a uma ordem cronológica. Às vezes, um assunto puxa outro. Nem sempre a memória se apresenta de maneira organizada. E a estrada parece querer encontrar um caminho até ela.</p>
+
+      <p><strong style="color:var(--yellow)">LAMARCA E ZEQUINHA</strong></p>
+
+      <p>Há personagens que a história registra de maneira tão incompleta que acabam conhecidos apenas pela relação que mantiveram com alguém mais famoso. José Campos Barreto, o Zequinha, é um desses casos. Durante muito tempo, sua trajetória apareceu reduzida à condição de homem da região que acompanhava Carlos Lamarca. Mas Zequinha tinha uma história política própria. Foi liderança operária e participou da greve de Osasco, em 1968, antes de ingressar na luta.&#x20;</p>
+
+      <p>Existe uma diferença bastante expressiva entre a memória nacional e aquela que permaneceu nas comunidades. Enquanto Lamarca ainda é tratado por determinados setores do imaginário brasileiro como traidor e Zequinha sequer é conhecido por muita gente, nas cidades onde morreram os dois são homenageados. A realização de missas e romarias, além da transformação de 17 de setembro em data de referência local, demonstra que essa memória resistiu à versão que prevaleceu durante a ditadura. As comunidades estabeleceram outro vínculo com os acontecimentos.</p>
+
+      <p>A recuperação da trajetória de Zequinha é especialmente importante porque devolve a ele uma identidade política que foi obscurecida. Antes de chegar ao sertão, havia uma experiência operária, uma participação na greve de Osasco e uma militância que não começou com seu encontro com Lamarca. A história dele não pode ser compreendida apenas como um capítulo da trajetória do capitão. Existia um percurso anterior, uma atuação e uma escolha política próprias.</p>
+
+      <p>É contagiante acompanhar Lúcia diante desse desafio. Não é uma pesquisadora que chega ao sertão para organizar depoimentos alheios, mas alguém que compartilha parte daquela experiência e que também precisa lidar com as próprias lembranças. O resultado é um encontro entre diferentes maneiras de preservar uma história: a dos sobreviventes de uma ditadura, a dos moradores e a das gerações que herdam esse passado talvez sem compreendê-lo por inteiro.</p>
+
+      <p>Em circuito, a partir de 10/12.</p>
+    `
+  },
+
+  {
     id: "girl-at-night",
     ordemArquivo: -3,
     arquivado: true,
@@ -1410,7 +1444,7 @@ const filmes = [
     id: "o-ser-querido",
     ordemArquivo: 2,
     arquivado: true,
-    destaque: false,
+    destaque: true,
     origem: "CIRCUITO",
     titulo: "O Ser Querido",
     tituloOriginal: "El ser querido",
@@ -1520,7 +1554,7 @@ const filmes = [
     id: "no-passo-da-cobra",
     ordemArquivo: 6,
     arquivado: true,
-    destaque: true,
+    destaque: false,
     origem: "STREAMING",
     titulo: "No Passo da Cobra",
     diretor: "Estêvão Ciavatta",
@@ -2207,7 +2241,7 @@ function montarRecemPublicados(){
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["maca-podre", "o-afinador-tuner", "retratos-da-varzea", "no-passo-da-cobra", "verao-da-lata", "camisas-negras"];
+  const idsSelecionados = ["o-ser-querido", "maca-podre", "o-afinador-tuner", "retratos-da-varzea", "no-passo-da-cobra", "verao-da-lata"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
@@ -2336,7 +2370,7 @@ const ordemDestaques = [
   "la-bola-negra",
   "vicentina-pede-desculpas",
   "leviticus-ritual-de-sangue",
-  "no-passo-da-cobra",
+  "o-ser-querido",
   "uma-em-mil",
   "josephine-fragmentos-de-um-crime",
   "covarde",
