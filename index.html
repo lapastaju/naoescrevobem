@@ -1262,6 +1262,34 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "virtuosas",
+    ordemArquivo: -5,
+    arquivado: true,
+    destaque: false,
+    origem: "STREAMING",
+    titulo: "Virtuosas",
+    diretor: "Cíntia Domit Bittar",
+    ano: 2025,
+    imagem: "imagens/virtuosas.jpg",
+    trailer: "https://www.youtube.com/embed/TMA2GYoGqGE",
+    texto: `
+      <p>É um conto macabro e nem tão distópico. Em <em>Virtuosas</em>, Cíntia Domit Bittar encontra no universo das mulheres ultraconservadoras um terreno fértil para explorar a violência disfarçada de cuidado, a submissão apresentada como escolha e a fé utilizada como instrumento de controle. Três mulheres são selecionadas para participar de um retiro exclusivo, conduzido por Virgínia Heinzel, uma espécie de mentora que promete ajudá-las a alcançar suas melhores versões. O que poderia parecer mais uma experiência de desenvolvimento pessoal logo revela uma organização muito mais perturbadora.</p>
+
+      <p>Toda a observação desse universo é pela perspectiva das próprias mulheres. Elas ensinam outras mulheres a se comportar, a falar, a se vestir e a compreender o próprio lugar dentro da família e da sociedade. A submissão não aparece apenas como uma imposição externa, mas passa a ser apresentada como conquista, virtude e motivo de orgulho. É uma contradição que merece atenção, porque o discurso não se sustenta exclusivamente na autoridade de quem manda, mas também na disposição de quem reproduz suas regras.</p>
+
+      <p>A personagem de Bruna Linzmeyer ocupa uma posição fundamental nessa estrutura. Virgínia não oferece apenas orientações sobre feminilidade. Ela administra expectativas, inseguranças e desejos de pertencimento. Existe uma engenharia de convencimento nessa figura, que consegue transformar obediência em promessa de realização pessoal. A violência não precisa se apresentar como violência quando consegue convencer suas participantes de que estão fazendo algo por si mesmas.</p>
+
+      <p>As outras mulheres chegam ao retiro com suas necessidades, contradições e expectativas. Germina, Lorena e Bárbara possuem maneiras distintas de lidar com aquele ambiente, e isso ilumina os pontos de vista. Há quem procure respostas, quem deseje reconhecimento e quem comece a desconfiar das promessas oferecidas. O que as aproxima é também aquilo que as coloca em posições muito diferentes diante de Virgínia.</p>
+
+      <p>Maria Galant, Juliana Lourenção, Sarah Motta e Brisa Marques dão corpo a essas diferenças e constroem uma dinâmica que não se limita à ilustração de uma ideia política. São mulheres com interesses, inseguranças, vaidades e contradições, mesmo quando começam a reproduzir comportamentos que ajudam a regular a própria liberdade. A direção encontra espaço para que essas relações tenham individualidade. Bruna Linzmeyer funciona como uma espécie de pêndulo dessa dinâmica. Sua Virgínia estabelece a medida entre acolhimento e ameaça, enquanto as demais personagens encontram diferentes maneiras de reagir à sua autoridade.</p>
+
+      <p>É um material difícil de encarar e mais ainda de acompanhar, porque compreendemos rapidamente o subtexto da alegoria. A realidade que sustenta aquele universo parece muito próxima e o humor ácido não consegue afastar completamente o desconforto. Em alguns momentos, pensei em <em>Medusa</em>, de Anita Rocha da Silveira, que talvez funcione melhor para mim na tradução dessa mensagem. Mas Cíntia encontra uma maneira própria de abordar a questão, sobretudo ao observar como determinados discursos conservadores conseguem circular entre mulheres, utilizando a linguagem do acolhimento e da escolha individual.</p>
+
+      <p>Netflix.</p>
+    `
+  },
+
+  {
     id: "o-sertao-das-nossas-memorias",
     ordemArquivo: -4,
     arquivado: true,
@@ -1270,7 +1298,7 @@ const filmes = [
     titulo: "O Sertão das Nossas Memórias",
     diretor: "Lúcia Murat",
     ano: 2026,
-    imagem: "imagens/o-sertao-das-nossas-memorias.webp",
+    imagem: "imagens/o-sertao-das-nossas-memorias.jpg",
     trailer: "https://www.youtube.com/embed/JflD0khchsI",
     texto: `
       <p>‘Que bom te ver viva’, primeiro longa da Lúcia Murat é um filme que eu devo ter visto umas três vezes. Atualmente está no catálogo do Brasilianas. Revi alguns trechos antes de ver seu novo documentário e voltei a eles depois, antes de começar esta escrita. Me lembrei da Irene Ravache em dois momentos que sempre caberão na obra da Lúcia: ela diz que é preciso trocar as perguntas. De ‘por que sobrevivemos’ para ‘como sobrevivemos’? E eu acredito que ‘O Sertão das Nossas Memórias’ revele um pouco sobre como é importante se utilizar da lembrança como documento histórico, registro de um tempo com dores e perdas profundas, pouco falado, pouco noticiado, pouco explorado. Mas que revela um passado muito próximo, com sobreviventes em plena produção.</p>
@@ -2241,7 +2269,7 @@ function montarRecemPublicados(){
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["o-ser-querido", "maca-podre", "o-afinador-tuner", "retratos-da-varzea", "no-passo-da-cobra", "verao-da-lata"];
+  const idsSelecionados = ["minotauro", "o-ser-querido", "maca-podre", "o-afinador-tuner", "retratos-da-varzea", "no-passo-da-cobra"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
