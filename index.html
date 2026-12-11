@@ -582,51 +582,8 @@ header{
 
 </style>
 
-<style id="ajuste-pelicula-organica">
-/* Película contínua, sem faixas laterais ou recortes artificiais */
-header{
-  background-color:#050505 !important;
-  background-image:url("imagens/fundo-cinema-2.webp") !important;
-  background-repeat:no-repeat !important;
-  background-position:center 56% !important;
-  background-size:cover !important;
-  border-bottom:0 !important;
-}
-footer{
-  background-color:#050505 !important;
-  background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.30)),url("imagens/fundo-cinema-2.webp") !important;
-  background-repeat:no-repeat !important;
-  background-position:center 58% !important;
-  background-size:cover !important;
-}
-</style>
-
-<style id="ajuste-pelicula-equilibrada">
-/* Película com presença moderada, sem blocos ou cortes laterais */
-header{
-  background-color:#050505 !important;
-  background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),url("imagens/fundo-cinema-3.webp") !important;
-  background-repeat:no-repeat !important;
-  background-position:center center !important;
-  background-size:cover !important;
-  border-bottom:0 !important;
-}
-footer{
-  background-color:#050505 !important;
-  background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.48)),url("imagens/fundo-cinema-3.webp") !important;
-  background-repeat:no-repeat !important;
-  background-position:center center !important;
-  background-size:cover !important;
-  border-top:2px solid var(--yellow) !important;
-}
-@media(max-width:800px){
-  header{background-position:center center !important;background-size:auto 100% !important;}
-  footer{background-position:center center !important;background-size:auto 100% !important;}
-}
-</style>
-
 <style id="ajuste-final-pelicula-discreta">
-/* Refinamento final: película mais fina e dourado suavizado */
+/* Película discreta final preservada */
 header{background-color:#050505 !important;background-image:linear-gradient(rgba(0,0,0,.30),rgba(0,0,0,.30)),url("imagens/fundo-cinema-4.webp") !important;background-repeat:no-repeat !important;background-position:center center !important;background-size:cover !important;border-bottom:0 !important;}
 footer{background-color:#050505 !important;background-image:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.62)),url("imagens/fundo-cinema-4.webp") !important;background-repeat:no-repeat !important;background-position:center center !important;background-size:cover !important;border-top:2px solid var(--yellow) !important;border-bottom:0 !important;}
 @media(max-width:800px){header{background-position:center center !important;background-size:cover !important;}footer{background-position:center center !important;background-size:cover !important;}}
@@ -963,6 +920,20 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 
 
+
+  <link rel="icon" href="camera-header-meio-termo.png" type="image/png">
+  <link rel="apple-touch-icon" href="camera-header-meio-termo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Não Escrevo Bem">
+  <meta property="og:title" content="Não Escrevo Bem — Mas continuo escrevendo.">
+  <meta property="og:description" content="Anotações e críticas de cinema por Egídio La Pasta. Cinema contemporâneo, independente e internacional.">
+  <meta property="og:url" content="https://naoescrevobem.com.br/">
+  <meta property="og:image" content="https://naoescrevobem.com.br/imagens/fundo-cinema-4.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Não Escrevo Bem — Mas continuo escrevendo.">
+  <meta name="twitter:description" content="Anotações e críticas de cinema por Egídio La Pasta. Cinema contemporâneo, independente e internacional.">
+  <meta name="twitter:image" content="https://naoescrevobem.com.br/imagens/fundo-cinema-4.webp">
+
 </head>
 
 <body>
@@ -1156,7 +1127,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
     <div id="lista-ranking" class="ranking-lista"></div>
     <p class="convite-comentarios">Comentários e observações são bem-vindos. <a href="/#comentarios-inicio">Deixe sua mensagem na página inicial</a>.</p>
     <div class="navegacao-critica">
-      <a class="botao" onclick="voltarPagina()">← VOLTAR</a>
+      <a class="botao" onclick="voltarLista()">← VOLTAR</a>
     </div>
   </div>
 </section>
@@ -2296,10 +2267,8 @@ function montarRecemPublicados(){
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["fiz-um-foguete-imaginando-que-voce-vinha", "minotauro", "o-ser-querido", "maca-podre", "o-afinador-tuner", "retratos-da-varzea"];
-  const selecionados = idsSelecionados
-    .map(id => filmes.find(f => f.id === id && f.arquivado === true))
-    .filter(Boolean);
+  const publicados = filmes.filter(filme => filme.arquivado === true);
+  const selecionados = publicados.slice(6, 12);
   const container = document.getElementById("arquivo-previa-lista");
   if(!container) return;
   container.innerHTML = selecionados.map(filme => `
@@ -2464,7 +2433,7 @@ function acionarDestaque(event){
   if (!menu || !link) return false;
 
   event.preventDefault();
-  mostrarPagina("inicio");
+  fecharSubmenuInfos();
 
   /* Em telas grandes, a abertura continua controlada pelo hover do CSS. */
   if (!window.matchMedia("(max-width: 800px)").matches) return false;
@@ -2525,7 +2494,7 @@ function acionarInfosDropdown(event){
   if (!menu || !link) return false;
 
   event.preventDefault();
-  mostrarPagina("inicio");
+  fecharSubmenuDestaque();
 
   /* No desktop, o submenu permanece controlado pelo hover, como CATEGORIAS. */
   if (!window.matchMedia("(max-width: 800px)").matches) return false;
@@ -2646,15 +2615,12 @@ function montarArquivo(anoSelecionado = null, termoBusca = null){
   const anoDePublicacao = filme => Number(filme.arquivoAno || 2026);
   const filmesArquivados = filmes
     .filter(f => f.arquivado === true)
-    .map((filme, indice) => ({filme, indice}))
-    .sort((a, b) => {
-      // A ordem do ARQUIVO é independente da seleção manual de EM DESTAQUE.
-      const ordemA = Number.isFinite(Number(a.filme.ordemArquivo))
-        ? Number(a.filme.ordemArquivo) : a.indice;
-      const ordemB = Number.isFinite(Number(b.filme.ordemArquivo))
-        ? Number(b.filme.ordemArquivo) : b.indice;
-      return ordemA - ordemB || a.indice - b.indice;
+    .map((filme, indice) => {
+      const temOrdemManual = Number.isFinite(Number(filme.ordemArquivo));
+      const chaveOrdem = temOrdemManual ? Number(filme.ordemArquivo) : indice;
+      return {filme, indice, chaveOrdem};
     })
+    .sort((a, b) => a.chaveOrdem - b.chaveOrdem || a.indice - b.indice)
     .map(item => item.filme);
 
   // Exibe somente anos que já tenham filmes publicados no site.
@@ -2671,9 +2637,11 @@ function montarArquivo(anoSelecionado = null, termoBusca = null){
   }
 
   listaArquivoAtual = filmesArquivados.filter(filme => {
-    const pertenceAoAno = anoDePublicacao(filme) === anoAtivo;
     const textoPesquisavel = `${filme.titulo} ${filme.diretor} ${filme.ano} ${filme.tituloOriginal || ""}`.toLowerCase();
-    return pertenceAoAno && (!termo || textoPesquisavel.includes(termo));
+    if(termo){
+      return textoPesquisavel.includes(termo);
+    }
+    return anoDePublicacao(filme) === anoAtivo;
   });
 
   // Cada nova busca ou troca de ano começa novamente pelos primeiros 30 resultados.
@@ -2764,6 +2732,20 @@ function buscarEmTodoSite(){
  }
 }
 document.addEventListener("click",function(event){const area=document.querySelector(".busca-global-wrap");if(area&&!area.contains(event.target))fecharBuscaGlobal();});
+
+document.addEventListener("click", function(event){
+  const menuCat = document.querySelector(".menu-destaque:not(.menu-infos-dropdown)");
+  const subCat = document.querySelector(".submenu-origens-menu-flutuante");
+  if(menuCat && menuCat.classList.contains("aberto") && !menuCat.contains(event.target) && (!subCat || !subCat.contains(event.target))){
+    fecharSubmenuDestaque();
+  }
+  const menuInf = document.querySelector(".menu-infos-dropdown");
+  const subInf = document.querySelector(".submenu-infos.submenu-origens-menu-flutuante");
+  if(menuInf && menuInf.classList.contains("aberto") && !menuInf.contains(event.target) && (!subInf || !subInf.contains(event.target))){
+    fecharSubmenuInfos();
+  }
+});
+
 
 const minimosObvios = [
 
@@ -2878,7 +2860,7 @@ function voltarMinimo(){
 
 function filtrarMinimos(){
   const termo = document.getElementById("busca-minimos").value.toLowerCase().trim();
-  document.querySelectorAll(".minimo-item").forEach(item => {
+  document.querySelectorAll("#minimos-obvios .minimo-item").forEach(item => {
     item.style.display = item.textContent.toLowerCase().includes(termo) ? "" : "none";
   });
 }
@@ -3071,13 +3053,7 @@ function abrirCritica(id, atualizarUrl = true){
 }
 
 function voltarPagina(){
-  const indice = filmes.findIndex(filme => filme.id === filmeAtualId);
-
-  if(indice > 0){
-    abrirCritica(filmes[indice - 1].id);
-  }else{
-    mostrarPagina(paginaAnterior || "inicio");
-  }
+  mostrarPagina(paginaAnterior || "inicio");
 }
 
 function proximaCritica(){
