@@ -966,7 +966,16 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
             <a href="?categoria=STREAMING" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarCategoria('STREAMING'); return false;">STREAMING</a>
           </div>
         </div>
-        <a href="#listas" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('listas'); return false;" id="menu-listas">LISTAS</a>
+        <div class="menu-destaque menu-festivais-dropdown">
+          <a href="#festivais" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; return acionarFestivaisDropdown(event);" id="menu-festivais" aria-haspopup="true" aria-expanded="false">FESTIVAIS</a>
+          <div class="submenu-origens submenu-festivais">
+            <a href="?festival=FESTIVAL%20DO%20RJ" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('FESTIVAL DO RJ'); return false;">FESTIVAL DO RJ</a>
+            <a href="?festival=MIX%20BRASIL" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('MIX BRASIL'); return false;">MIX BRASIL</a>
+            <a href="?festival=MOSTRA" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('MOSTRA'); return false;">MOSTRA</a>
+            <a href="?festival=TORINO%20FILM%20FESTIVAL" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('TORINO FILM FESTIVAL'); return false;">TORINO FILM FESTIVAL</a>
+            <a href="?festival=OUTROS%20FESTIVAIS" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('OUTROS FESTIVAIS'); return false;">OUTROS FESTIVAIS</a>
+          </div>
+        </div>
         <a href="#minimos-obvios" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('minimos-obvios'); return false;" id="menu-minimos-obvios">MÍNIMOS ÓBVIOS</a>
         <a href="#midia-fisica" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('midia-fisica'); return false;" id="menu-midia-fisica">MÍDIA FÍSICA</a>
         <a href="#arquivo" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarPagina('arquivo'); return false;" id="menu-arquivo">ARQUIVO</a>
@@ -1024,6 +1033,12 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 </section>
 
 
+
+
+<section id="festivais" class="pagina">
+  <h2 class="titulo-pagina" id="titulo-festivais">FESTIVAIS</h2>
+  <div id="festivais-grid" class="grid-filmes"></div>
+</section>
 
 <section id="arquivo" class="pagina">
   <h2 class="titulo-pagina">ARQUIVO</h2>
@@ -2434,6 +2449,7 @@ function acionarDestaque(event){
 
   event.preventDefault();
   fecharSubmenuInfos();
+  fecharSubmenuFestivais();
 
   /* Em telas grandes, a abertura continua controlada pelo hover do CSS. */
   if (!window.matchMedia("(max-width: 800px)").matches) return false;
@@ -2495,6 +2511,7 @@ function acionarInfosDropdown(event){
 
   event.preventDefault();
   fecharSubmenuDestaque();
+  fecharSubmenuFestivais();
 
   /* No desktop, o submenu permanece controlado pelo hover, como CATEGORIAS. */
   if (!window.matchMedia("(max-width: 800px)").matches) return false;
@@ -2531,6 +2548,113 @@ function irParaComentariosInicio(event){
   mostrarPagina("inicio");
   setTimeout(() => document.getElementById("comentarios-inicio")?.scrollIntoView({behavior:"smooth"}), 180);
   return false;
+}
+
+
+let submenuFestivaisPlaceholder = null;
+
+function fecharSubmenuFestivais(){
+  const submenu = document.querySelector(".submenu-festivais.submenu-origens-menu-flutuante");
+  if (submenu && submenuFestivaisPlaceholder && submenuFestivaisPlaceholder.parentNode) {
+    submenuFestivaisPlaceholder.parentNode.insertBefore(submenu, submenuFestivaisPlaceholder);
+    submenuFestivaisPlaceholder.remove();
+  }
+  if (submenu) {
+    submenu.classList.remove("submenu-origens-menu-flutuante");
+    submenu.removeAttribute("style");
+  }
+  const menu = document.querySelector(".menu-festivais-dropdown");
+  if (menu) menu.classList.remove("aberto");
+  const link = document.getElementById("menu-festivais");
+  if (link) link.setAttribute("aria-expanded", "false");
+  submenuFestivaisPlaceholder = null;
+}
+
+function acionarFestivaisDropdown(event){
+  const menu = document.querySelector(".menu-festivais-dropdown");
+  const link = document.getElementById("menu-festivais");
+  if (!menu || !link) return false;
+
+  event.preventDefault();
+  fecharSubmenuDestaque();
+  fecharSubmenuInfos();
+
+  /* Em telas grandes, a abertura continua controlada pelo hover do CSS. */
+  if (!window.matchMedia("(max-width: 800px)").matches) return false;
+
+  if (menu.classList.contains("aberto")) {
+    fecharSubmenuFestivais();
+    return false;
+  }
+
+  const submenu = menu.querySelector(".submenu-festivais");
+  if (!submenu) return false;
+
+  menu.classList.remove("recolhido");
+  const rect = link.getBoundingClientRect();
+  submenuFestivaisPlaceholder = document.createComment("posição original do submenu FESTIVAIS");
+  submenu.parentNode.insertBefore(submenuFestivaisPlaceholder, submenu);
+  document.body.appendChild(submenu);
+  submenu.classList.add("submenu-origens-menu-flutuante");
+  submenu.style.display = "block";
+  submenu.style.position = "fixed";
+  submenu.style.top = Math.round(rect.bottom + 2) + "px";
+  submenu.style.left = Math.max(8, Math.round(rect.left)) + "px";
+  submenu.style.right = "auto";
+  submenu.style.width = "min(220px, calc(100vw - 16px))";
+  submenu.style.maxHeight = "none";
+  submenu.style.overflow = "visible";
+  submenu.style.zIndex = "10000";
+  menu.classList.add("aberto");
+  link.setAttribute("aria-expanded", "true");
+  return false;
+}
+
+function identificarFestivalFilme(filme){
+  const textoBase = `${filme.titulo || ""} ${filme.diretor || ""} ${filme.texto || ""}`.toLowerCase();
+  const cats = Array.isArray(filme.categorias) ? filme.categorias.map(c => String(c).toUpperCase()) : [];
+
+  if(cats.includes("FESTIVAL DO RJ") || textoBase.includes("festival do rio") || textoBase.includes("festival do rj")){
+    return "FESTIVAL DO RJ";
+  }
+  if(cats.includes("MIX BRASIL") || textoBase.includes("festival mixbrasil") || textoBase.includes("festival mix brasil") || textoBase.includes("mix brasil")){
+    return "MIX BRASIL";
+  }
+  if(cats.includes("MOSTRA") || textoBase.includes("mostra de são paulo") || textoBase.includes("mostra de sao paulo") || textoBase.includes("mostra internacional de cinema")){
+    return "MOSTRA";
+  }
+  if(cats.includes("TORINO FILM FESTIVAL") || textoBase.includes("torino film festival")){
+    return "TORINO FILM FESTIVAL";
+  }
+  if(cats.includes("OUTROS FESTIVAIS") || filme.origem === "FESTIVAL" || cats.includes("FESTIVAL") || textoBase.includes("sheffield docfest")){
+    return "OUTROS FESTIVAIS";
+  }
+  return null;
+}
+
+function mostrarFestival(nomeFestival, atualizarUrl = true){
+  fecharSubmenuFestivais();
+  const menu = document.querySelector(".menu-festivais-dropdown");
+  if (menu) {
+    menu.classList.add("recolhido");
+    menu.addEventListener("mouseleave", function liberarSubmenuFestivais(){
+      menu.classList.remove("recolhido");
+    }, {once:true});
+  }
+
+  const filtrados = filmes.filter(filme => identificarFestivalFilme(filme) === nomeFestival);
+  document.getElementById("titulo-festivais").textContent = nomeFestival || "FESTIVAIS";
+  document.getElementById("festivais-grid").innerHTML = filtrados.length
+    ? filtrados.map(cardFilme).join("")
+    : '<p class="subtitulo-pagina">Nenhum filme catalogado neste festival no momento.</p>';
+
+  mostrarPagina("festivais", false);
+  if(atualizarUrl){
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.searchParams.set("festival", nomeFestival);
+    history.pushState({festival: nomeFestival}, "", url);
+  }
 }
 
 function mostrarCategoria(origem, atualizarUrl = true){
@@ -2739,6 +2863,13 @@ document.addEventListener("click", function(event){
   if(menuCat && menuCat.classList.contains("aberto") && !menuCat.contains(event.target) && (!subCat || !subCat.contains(event.target))){
     fecharSubmenuDestaque();
   }
+
+  const menuFest = document.querySelector(".menu-festivais-dropdown");
+  const subFest = document.querySelector(".submenu-festivais.submenu-origens-menu-flutuante");
+  if(menuFest && menuFest.classList.contains("aberto") && !menuFest.contains(event.target) && (!subFest || !subFest.contains(event.target))){
+    fecharSubmenuFestivais();
+  }
+
   const menuInf = document.querySelector(".menu-infos-dropdown");
   const subInf = document.querySelector(".submenu-infos.submenu-origens-menu-flutuante");
   if(menuInf && menuInf.classList.contains("aberto") && !menuInf.contains(event.target) && (!subInf || !subInf.contains(event.target))){
@@ -3073,6 +3204,7 @@ function carregarPeloEndereco(){
   const minimoId = parametros.get("minimo");
   const midiaId = parametros.get("midia");
   const categoria = parametros.get("categoria");
+  const festival = parametros.get("festival");
 
   if(filmeId && filmes.some(filme => filme.id === filmeId)){
     abrirCritica(filmeId, false);
@@ -3086,9 +3218,11 @@ function carregarPeloEndereco(){
     registrarVisualizacaoInterna();
   }else if(categoria && ["FESTIVAL","STREAMING","CIRCUITO","CURTAS","CLÁSSICOS","DESTAQUE"].includes(categoria)){
     mostrarCategoria(categoria, false);
+  }else if(festival && ["FESTIVAL DO RJ","MIX BRASIL","MOSTRA","TORINO FILM FESTIVAL","OUTROS FESTIVAIS"].includes(festival)){
+    mostrarFestival(festival, false);
   }else{
     const paginaHash = window.location.hash.replace("#", "");
-    const paginasValidas = ["inicio","arquivo","listas","sobre","minimos-obvios","midia-fisica","categoria-origem"];
+    const paginasValidas = ["inicio","arquivo","listas","sobre","minimos-obvios","midia-fisica","categoria-origem","festivais"];
     mostrarPagina(paginasValidas.includes(paginaHash) ? paginaHash : "inicio", false);
   }
 }
@@ -3105,12 +3239,14 @@ function obterCaminhoAnalytics(){
   const midia = params.get("midia");
   const lista = params.get("lista");
   const categoria = params.get("categoria");
+  const festival = params.get("festival");
 
   if(filme) return `/filme/${encodeURIComponent(filme)}`;
   if(minimo) return `/minimos-obvios/${encodeURIComponent(minimo)}`;
   if(midia) return `/midia-fisica/${encodeURIComponent(midia)}`;
   if(lista) return `/listas/${encodeURIComponent(lista)}`;
   if(categoria) return `/categoria/${encodeURIComponent(categoria)}`;
+  if(festival) return `/festivais/${encodeURIComponent(festival)}`;
 
   const hashLimpo = (window.location.hash || "").replace(/^#/, "").trim();
   if(hashLimpo) return `/${hashLimpo}`;
