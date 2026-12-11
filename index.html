@@ -1864,6 +1864,7 @@ const filmes = [
     id: "vicentina-pede-desculpas",
     arquivado: true,
     destaque: true,
+    categorias: ["FESTIVAL DO RJ", "STREAMING"],
 
     ordemArquivo: 17,
     origem: "CIRCUITO",
@@ -1910,6 +1911,7 @@ const filmes = [
 
     ordemArquivo: 19,
     origem: "FESTIVAL",
+    categorias: ["FESTIVAL DO RJ", "MIX BRASIL"],
     titulo: "Privadas de Suas Vidas",
     diretor: "Gustavo Vinagre, Gurcius Gewdner",
     ano: 2026,
@@ -1938,6 +1940,7 @@ const filmes = [
 
     ordemArquivo: 20,
     origem: "FESTIVAL",
+    categorias: ["FESTIVAL DO RJ", "MIX BRASIL"],
     titulo: "A Margem do Rio",
     diretor: "Matheus Farias, Enock Carvalho",
     ano: 2026,
@@ -1991,6 +1994,7 @@ const filmes = [
 
     ordemArquivo: 22,
     origem: "FESTIVAL",
+    categorias: ["FESTIVAL DO RJ", "MIX BRASIL"],
     titulo: "Pequenas Tragédias",
     diretor: "Daniel Nolasco",
     ano: 2026,
@@ -2018,6 +2022,7 @@ const filmes = [
 
     ordemArquivo: 23,
     origem: "FESTIVAL",
+    categorias: ["FESTIVAL DO RJ", "MIX BRASIL"],
     titulo: "Covarde",
     tituloOriginal: "Coward",
     diretor: "Lukas Dhont",
@@ -2114,6 +2119,7 @@ const filmes = [
 
     ordemArquivo: 27,
     origem: "FESTIVAL",
+    categorias: ["FESTIVAL DO RJ", "MIX BRASIL"],
     titulo: "La Bola Negra",
     diretor: "Javier Ambrossi, Javier Calvo",
     ano: 2026,
@@ -2138,6 +2144,7 @@ const filmes = [
 
     ordemArquivo: 28,
     origem: "FESTIVAL",
+    categorias: ["FESTIVAL DO RJ", "MIX BRASIL"],
     titulo: "Soy Mario",
     diretor: "Sharon Kleinberg",
     ano: 2026,
@@ -2392,7 +2399,7 @@ function cardFilme(filme){
     <a class="filme-card" href="?filme=${filme.id}" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; abrirCritica('${filme.id}'); return false;">
       <div class="destaque-foto">
         <img src="${filme.imagem}" alt="${filme.titulo}">
-        <span class="destaque-origem">${[filme.origem,...(Array.isArray(filme.categorias)?filme.categorias:[])].filter(Boolean).join(" · ") || "PUBLICAÇÃO"}</span>
+        <span class="destaque-origem">${filme.origem || "PUBLICAÇÃO"}</span>
       </div>
       <div class="filme-info">
         <h3>${filme.titulo}</h3>
@@ -2609,26 +2616,27 @@ function acionarFestivaisDropdown(event){
   return false;
 }
 
-function identificarFestivalFilme(filme){
+function identificarFestivaisFilme(filme){
   const textoBase = `${filme.titulo || ""} ${filme.diretor || ""} ${filme.texto || ""}`.toLowerCase();
   const cats = Array.isArray(filme.categorias) ? filme.categorias.map(c => String(c).toUpperCase()) : [];
+  const encontrados = [];
 
   if(cats.includes("FESTIVAL DO RJ") || textoBase.includes("festival do rio") || textoBase.includes("festival do rj")){
-    return "FESTIVAL DO RJ";
+    encontrados.push("FESTIVAL DO RJ");
   }
   if(cats.includes("MIX BRASIL") || textoBase.includes("festival mixbrasil") || textoBase.includes("festival mix brasil") || textoBase.includes("mix brasil")){
-    return "MIX BRASIL";
+    encontrados.push("MIX BRASIL");
   }
   if(cats.includes("MOSTRA") || textoBase.includes("mostra de são paulo") || textoBase.includes("mostra de sao paulo") || textoBase.includes("mostra internacional de cinema")){
-    return "MOSTRA";
+    encontrados.push("MOSTRA");
   }
   if(cats.includes("TORINO FILM FESTIVAL") || textoBase.includes("torino film festival")){
-    return "TORINO FILM FESTIVAL";
+    encontrados.push("TORINO FILM FESTIVAL");
   }
-  if(cats.includes("OUTROS FESTIVAIS") || filme.origem === "FESTIVAL" || cats.includes("FESTIVAL") || textoBase.includes("sheffield docfest")){
-    return "OUTROS FESTIVAIS";
+  if(!encontrados.length && (cats.includes("OUTROS FESTIVAIS") || filme.origem === "FESTIVAL" || cats.includes("FESTIVAL") || textoBase.includes("sheffield docfest"))){
+    encontrados.push("OUTROS FESTIVAIS");
   }
-  return null;
+  return encontrados;
 }
 
 function mostrarFestival(nomeFestival, atualizarUrl = true){
@@ -2641,7 +2649,7 @@ function mostrarFestival(nomeFestival, atualizarUrl = true){
     }, {once:true});
   }
 
-  const filtrados = filmes.filter(filme => identificarFestivalFilme(filme) === nomeFestival);
+  const filtrados = filmes.filter(filme => identificarFestivaisFilme(filme).includes(nomeFestival));
   document.getElementById("titulo-festivais").textContent = nomeFestival || "FESTIVAIS";
   document.getElementById("festivais-grid").innerHTML = filtrados.length
     ? filtrados.map(cardFilme).join("")
