@@ -1262,6 +1262,33 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "talisma",
+    ordemArquivo: -6,
+    arquivado: true,
+    destaque: false,
+    origem: "CIRCUITO",
+    titulo: "Talismã",
+    diretor: "Thais Fujinaga",
+    ano: 2026,
+    imagem: "imagens/talism_f01cor_2026118104.jpg",
+    trailer: "https://www.youtube.com/embed/djYLutX_7bM",
+    texto: `
+      <p>Acompanhar o crescimento de um filho sem projeção é um terreno raro de transitar. Em <em>Talismã</em>, Thais Fujinaga encontra nesse território uma relação bastante interessante entre Tereza e Pina, mãe e filha que passam a dividir uma experiência artística que mobiliza lembranças e expectativas diferentes. Pina gosta de dançar, cantar e gravar vídeos. Tereza é uma mulher que precisou reorganizar a vida. Professora de dança, mãe solo, mudou-se do Rio de Janeiro para Guaíba para ficar mais próxima do pai, depois de um problema de saúde. Trabalha, cuida da filha e mantém sua vida afetiva e profissional administrada dentro da rotina que mantém, com a ajuda do pai.</p>
+
+      <p>Pina se inscreve sozinha para um reality de dança e, quando é selecionada para a primeira entrevista, encontra uma oportunidade de mostrar sua vocação. Mas o ambiente em que essa possibilidade acontece não parece interessado apenas em sua expressão artística. O programa não oferece somente uma vitrine para a descoberta de talentos. Existe uma estrutura de avaliação, exposição e julgamento que transforma a experiência infantil em entretenimento. A participação de Pina desperta em Tereza uma antiga vontade de reconhecimento. É como se aquela possibilidade também lhe pertencesse.</p>
+
+      <p>O interessante é que o filme não transforma essa situação numa disputa entre uma mãe frustrada e uma filha que precisa se libertar. As duas se complementam no amor incondicional. A menina vê a mãe como sua maior referência. Tereza tem seus interesses e ambições e uma vida que não se resume à maternidade. É lindo que seja dessa forma porque permite observar uma mulher que ama a filha, mas que também tem contas pendentes com a própria trajetória. O desejo de apoiar Pina convive com projeções que ela própria talvez não consiga identificar imediatamente. O cuidado com que ouve os desejos da filha, explica o processo e tenta mediar a participação no programa de acordo com a vontade da menina revela muito sobre essa relação.</p>
+
+      <p>Pina, por sua vez, tem seus propósitos e sua maneira de lidar com a oportunidade que aparece. Ela parece compartilhar a experiência com a mãe, mirando voltar para o Rio de Janeiro, em caso de vitória. Ela não herda a expectativa. Não responde às necessidades emocionais de Tereza.</p>
+
+      <p>A relação de Tereza com o próprio pai também acrescenta uma camada importante. O afastamento, os ressentimentos e a tentativa de reorganizar essa convivência atravessam a maneira como ela exerce a maternidade. As expectativas circulam silenciosamente entre as gerações e ganham forma nos pequenos momentos de conflito.</p>
+
+      <p>Fernanda Chicolet trabalha uma mulher que tenta equilibrar desejos, responsabilidades e frustrações sem se transformar numa figura exemplar. Sophia Fuggacy encontra uma espontaneidade que ajuda a preservar a individualidade de Pina. Gosto de como o roteiro permite que as duas compartilhem momentos de aproximação sem esquecer das diferenças que existem entre elas. A menina não é a resposta para as necessidades emocionais de Tereza.</p>
+
+      <p>E tem o Guaíba que se impõe como espaço narrativo. A distância de Porto Alegre, a travessia diária de barca e a paisagem industrial moldam a experiência das personagens. Embora viva em um lugar que oferece outra escala de convivência, Tereza precisa se deslocar constantemente para trabalhar, dançar e circular. Essa condição de espera e trânsito contrasta diretamente com a velocidade da televisão e das redes sociais: enquanto a rotina exige maturação, a exposição pública cobra respostas imediatas.</p><p>No cinema.</p>
+    `
+  },
+  {
     id: "virtuosas",
     ordemArquivo: -5,
     arquivado: true,
@@ -2269,7 +2296,7 @@ function montarRecemPublicados(){
 }
 
 function montarArquivoPrevia(){
-  const idsSelecionados = ["minotauro", "o-ser-querido", "maca-podre", "o-afinador-tuner", "retratos-da-varzea", "no-passo-da-cobra"];
+  const idsSelecionados = ["fiz-um-foguete-imaginando-que-voce-vinha", "minotauro", "o-ser-querido", "maca-podre", "o-afinador-tuner", "retratos-da-varzea"];
   const selecionados = idsSelecionados
     .map(id => filmes.find(f => f.id === id && f.arquivado === true))
     .filter(Boolean);
@@ -2402,7 +2429,7 @@ const ordemDestaques = [
   "uma-em-mil",
   "josephine-fragmentos-de-um-crime",
   "covarde",
-  "peixe-abissal",
+  "fiz-um-foguete-imaginando-que-voce-vinha",
   "tudo-pode-ser-visto",
   "minotauro"
 ];
