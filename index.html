@@ -2252,7 +2252,7 @@ const filmes = [
     origem: "FESTIVAL",
     categorias: ["MOSTRA DE SP"],
     titulo: "O Julgamento de Hein",
-    tituloOriginal: "Der Heimatlose",
+    tituloOriginalCritica: "Der Heimatlose",
     diretor: "Kai Stänicke",
     ano: 2026,
     imagem: "imagens/trial.jpg",
@@ -2827,7 +2827,7 @@ function montarArquivo(anoSelecionado = null, termoBusca = null){
   }
 
   listaArquivoAtual = filmesArquivados.filter(filme => {
-    const textoPesquisavel = `${filme.titulo} ${filme.diretor} ${filme.ano} ${filme.tituloOriginal || ""}`.toLowerCase();
+    const textoPesquisavel = `${filme.titulo} ${filme.diretor} ${filme.ano} ${filme.tituloOriginal || filme.tituloOriginalCritica || ""}`.toLowerCase();
     if(termo){
       return textoPesquisavel.includes(termo);
     }
@@ -2873,7 +2873,7 @@ function buscarEmTodoSite(){
    else if(normalizarBuscaGlobal(conteudo).includes(termo))porConteudo.push(resultado);
  }
  filmes.forEach(f=>{
-   const conteudo=`${f.titulo} ${f.tituloOriginal||""} ${f.diretor} ${f.ano} ${f.origem||""} ${textoSemHtml(f.texto)}`;
+   const conteudo=`${f.titulo} ${f.tituloOriginal||f.tituloOriginalCritica||""} ${f.diretor} ${f.ano} ${f.origem||""} ${textoSemHtml(f.texto)}`;
    adicionar("FILME",f,f.titulo,`${f.origem||"ANOTAÇÃO"} · ${f.diretor} · ${f.ano}`,conteudo);
  });
  listas.forEach(l=>{
