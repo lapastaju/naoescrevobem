@@ -970,7 +970,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
           <div class="submenu-origens submenu-festivais">
             <a href="?festival=FESTIVAL%20DO%20RJ" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('FESTIVAL DO RJ'); return false;">FESTIVAL DO RJ</a>
             <a href="?festival=MIX%20BRASIL" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('MIX BRASIL'); return false;">MIX BRASIL</a>
-            <a href="?festival=MOSTRA" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('MOSTRA'); return false;">MOSTRA</a>
+            <a href="?festival=MOSTRA%20DE%20SP" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('MOSTRA DE SP'); return false;">MOSTRA DE SP</a>
             <a href="?festival=TORINO%20FILM%20FESTIVAL" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('TORINO FILM FESTIVAL'); return false;">TORINO FILM FESTIVAL</a>
             <a href="?festival=OUTROS%20FESTIVAIS" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true; mostrarFestival('OUTROS FESTIVAIS'); return false;">OUTROS FESTIVAIS</a>
           </div>
@@ -2245,6 +2245,34 @@ const filmes = [
     `
   },
   {
+    id: "o-julgamento-de-hein",
+    arquivado: true,
+    destaque: false,
+    ordemArquivo: 31.5,
+    origem: "FESTIVAL",
+    categorias: ["MOSTRA DE SP"],
+    titulo: "O Julgamento de Hein",
+    tituloOriginal: "Der Heimatlose",
+    diretor: "Kai Stänicke",
+    ano: 2026,
+    imagem: "imagens/trial.jpg",
+    trailer: "https://www.youtube.com/embed/7raKJKp46Z0",
+    texto: `
+      <p>O passado não é um lugar para onde se volta.</p>
+
+      <p>Existe uma crueldade particular em exigir que alguém prove ser quem ele diz ser. Depois de quatorze anos longe, Hein retorna à pequena ilha onde nasceu e encontra um lugar que parece ter decidido apagá-lo da memória. A dúvida sobre sua identidade, que logo se transforma em um julgamento coletivo, dá ao filme uma dimensão que ultrapassa o mistério: o que está em jogo não é apenas descobrir se aquele homem é realmente Hein, mas entender quem tem o poder de determinar quem uma pessoa pode ser.</p>
+
+      <p>Nenhuma lembrança é completamente confiável. Sua mãe, que vive com demência, alterna momentos de lucidez. As versões dos acontecimentos se chocam, os testemunhos se contradizem e, pouco a pouco, fica claro que recordar não é somente recuperar algo que ficou guardado. Cada pessoa reconstrói o passado a partir do lugar onde está agora. Hein procura uma casa que já não existe, enquanto os moradores tentam preservar uma imagem dele, menino, que talvez também nunca tenha sido verdadeira.</p>
+
+      <p>Kai Stänicke constrói essa comunidade como um organismo fechado, onde a memória coletiva vale mais do que a experiência individual. Cada lembrança apresentada no julgamento parece menos interessada em recuperar o passado do que em proteger uma determinada ideia de ordem. Hein se torna um estranho justamente porque ele ousou partir — e talvez essa seja sua maior culpa diante de um lugar que exige que todos permaneçam reconhecíveis, previsíveis e obedientes aos papéis que lhes foram atribuídos.</p>
+
+      <p>Visualmente, o filme encontra uma solução bastante particular na direção de arte, com uma construção que remete a Dogville. A construção da vila, com suas fachadas rústicas e ambientes parcialmente abertos, cria uma geografia quase teatral, na qual os espaços parecem existir tanto para serem habitados quanto para serem observados. Gosto especialmente dessa artificialidade, porque ela não enfraquece a atmosfera, mas evidencia o caráter de representação daquela comunidade. Tudo parece organizado em torno de papéis que cada indivíduo precisa desempenhar. A própria arquitetura acaba participando desse mecanismo de controle, como se a vila inteira fosse um palco onde Hein precisa provar continuamente que pertence à história que está contando.</p>
+
+      <p>Mostra de São Paulo.</p>
+    `
+  },
+
+  {
     id: "flesh",
     arquivado: true,
     destaque: false,
@@ -2658,8 +2686,8 @@ function identificarFestivaisFilme(filme){
   if(cats.includes("MIX BRASIL") || textoBase.includes("festival mixbrasil") || textoBase.includes("festival mix brasil") || textoBase.includes("mix brasil")){
     encontrados.push("MIX BRASIL");
   }
-  if(cats.includes("MOSTRA") || textoBase.includes("mostra de são paulo") || textoBase.includes("mostra de sao paulo") || textoBase.includes("mostra internacional de cinema")){
-    encontrados.push("MOSTRA");
+  if(cats.includes("MOSTRA DE SP") || cats.includes("MOSTRA") || textoBase.includes("mostra de são paulo") || textoBase.includes("mostra de sao paulo") || textoBase.includes("mostra internacional de cinema")){
+    encontrados.push("MOSTRA DE SP");
   }
   if(cats.includes("TORINO FILM FESTIVAL") || textoBase.includes("torino film festival")){
     encontrados.push("TORINO FILM FESTIVAL");
@@ -3256,7 +3284,7 @@ function carregarPeloEndereco(){
     registrarVisualizacaoInterna();
   }else if(categoria && ["FESTIVAL","STREAMING","CIRCUITO","CURTAS","CLÁSSICOS","DESTAQUE"].includes(categoria)){
     mostrarCategoria(categoria, false);
-  }else if(festival && ["FESTIVAL DO RJ","MIX BRASIL","MOSTRA","TORINO FILM FESTIVAL","OUTROS FESTIVAIS"].includes(festival)){
+  }else if(festival && ["FESTIVAL DO RJ","MIX BRASIL","MOSTRA DE SP","TORINO FILM FESTIVAL","OUTROS FESTIVAIS"].includes(festival)){
     mostrarFestival(festival, false);
   }else{
     const paginaHash = window.location.hash.replace("#", "");
