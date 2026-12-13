@@ -99,8 +99,8 @@ main{max-width:1200px;margin:auto;padding:45px 30px 70px}
 .arquivo-item h3{color:var(--yellow);font-family:Arial,sans-serif;font-size:1.3rem}
 .arquivo-item p{font-family:"Courier New",monospace;font-size:.8rem}
 .seta{color:var(--yellow);font-size:2rem;font-family:Arial,sans-serif}
-.arquivo-carregar-mais{text-align:center;padding:30px 0 8px}
-.arquivo-carregar-mais .botao{background:transparent;font-size:.78rem;letter-spacing:.5px}
+.arquivo-carregar-mais{display:flex;justify-content:center;align-items:center;gap:14px;padding:30px 0 8px}
+.arquivo-carregar-mais .botao{background:transparent;font-size:1.25rem;line-height:1;padding:10px 22px}
 .arquivo-carregar-mais .botao:hover{background:var(--yellow);color:#000}
 
 .sobre-imagem{width:100%;max-height:420px;object-fit:cover;filter:grayscale(100%);margin:20px 0 35px}
@@ -2806,7 +2806,8 @@ function mostrarCategoria(origem, atualizarUrl = true){
 }
 
 
-let quantidadeArquivoVisivel = 30;
+const ITENS_POR_PAGINA_ARQUIVO = 30;
+let paginaArquivoAtual = 1;
 let listaArquivoAtual = [];
 
 function renderizarArquivo(){
@@ -2819,8 +2820,12 @@ function renderizarArquivo(){
     return;
   }
 
-  const exibidos = listaArquivoAtual.slice(0, quantidadeArquivoVisivel);
-  const restantes = listaArquivoAtual.length - exibidos.length;
+  const totalPaginas = Math.ceil(listaArquivoAtual.length / ITENS_POR_PAGINA_ARQUIVO);
+  if(paginaArquivoAtual > totalPaginas) paginaArquivoAtual = totalPaginas;
+  if(paginaArquivoAtual < 1) paginaArquivoAtual = 1;
+
+  const inicio = (paginaArquivoAtual - 1) * ITENS_POR_PAGINA_ARQUIVO;
+  const exibidos = listaArquivoAtual.slice(inicio, inicio + ITENS_POR_PAGINA_ARQUIVO);
 
   container.innerHTML = `
     <div class="arquivo-ano">
@@ -2836,18 +2841,23 @@ function renderizarArquivo(){
           <span class="seta">→</span>
         </a>
       `).join("")}
-      ${restantes > 0 ? `
+      ${totalPaginas > 1 ? `
         <div class="arquivo-carregar-mais">
-          <button type="button" class="botao" onclick="carregarMaisArquivo()">CARREGAR MAIS →</button>
+          ${paginaArquivoAtual > 1 ? `<button type="button" class="botao" aria-label="Página anterior" onclick="mudarPaginaArquivo(${paginaArquivoAtual - 1})">←</button>` : ""}
+          ${paginaArquivoAtual < totalPaginas ? `<button type="button" class="botao" aria-label="Próxima página" onclick="mudarPaginaArquivo(${paginaArquivoAtual + 1})">→</button>` : ""}
         </div>
       ` : ""}
     </div>
   `;
 }
 
-function carregarMaisArquivo(){
-  quantidadeArquivoVisivel += 30;
+function mudarPaginaArquivo(novaPagina){
+  paginaArquivoAtual = novaPagina;
   renderizarArquivo();
+  const secaoArquivo = document.getElementById("arquivo");
+  if(secaoArquivo){
+    secaoArquivo.scrollIntoView({behavior:"smooth", block:"start"});
+  }
 }
 
 function montarArquivo(anoSelecionado = null, termoBusca = null){
@@ -2890,8 +2900,8 @@ function montarArquivo(anoSelecionado = null, termoBusca = null){
     return anoDePublicacao(filme) === anoAtivo;
   });
 
-  // Cada nova busca ou troca de ano começa novamente pelos primeiros 30 resultados.
-  quantidadeArquivoVisivel = 30;
+  // Cada nova busca ou troca de ano começa novamente na primeira página (30 resultados por página).
+  paginaArquivoAtual = 1;
   renderizarArquivo();
 }
 
