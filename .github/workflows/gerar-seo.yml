@@ -266,3 +266,13 @@ jobs:
           fs.writeFileSync("sitemap.xml", xml, "utf8");
           console.log(`Geradas ${urlsUnicas.length} URLs no sitemap.xml.`);
           EOF
+
+      - name: Salvar paginas SEO e sitemap.xml no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add filmes minimos-obvios midia-fisica sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza paginas SEO e sitemap [skip ci]"
+            git push
+          fi
