@@ -1248,6 +1248,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 const filmes = [
   {
     id: "a-terra-do-meu-pai",
+    dataPublicacao: "15/12/2026",
     ordemArquivo: -8,
     arquivado: true,
     destaque: false,
@@ -3486,7 +3487,10 @@ function abrirCritica(id, atualizarUrl = true){
     `${filme.tituloOriginalCritica || filme.tituloOriginal ? (filme.tituloOriginalCritica || filme.tituloOriginal) + " | " : ""}${filme.diretor} | ${filme.ano}`;
   document.getElementById("critica-imagem").src = filme.imagem;
   document.getElementById("critica-imagem").alt = filme.titulo;
-  document.getElementById("critica-texto").innerHTML = filme.texto + '<p class="assinatura-autor">Texto: Egídio La Pasta Junior.</p>';
+  const assinaturaCritica = filme.dataPublicacao
+    ? `Texto: Egídio La Pasta Junior | Publicado em ${filme.dataPublicacao}`
+    : "Texto: Egídio La Pasta Junior.";
+  document.getElementById("critica-texto").innerHTML = filme.texto + `<p class="assinatura-autor">${assinaturaCritica}</p>`;
   const trailerContainer = document.getElementById("critica-trailer");
   if(trailerContainer){
     trailerContainer.innerHTML = filme.trailer
