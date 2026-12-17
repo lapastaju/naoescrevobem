@@ -1247,6 +1247,31 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 
 const filmes = [
   {
+    id: "filhas-da-noite",
+    dataPublicacao: "16/12/2026",
+    ordemArquivo: -9,
+    arquivado: true,
+    destaque: false,
+    origem: "CIRCUITO",
+    titulo: "Filhas da Noite",
+    diretor: "Henrique Arruda e Sylara Silvério",
+    ano: 2024,
+    imagem: "imagens/filhas.png",
+    trailer: "https://www.youtube.com/embed/MBYwTQrodP8",
+    texto: `
+      <p>Há um momento muito bonito com Dona Elizabete, mãe de Christiane Falcão, uma das protagonistas. Sentada à mesa com a filha, ela recorda um episódio da adolescência em que chamou Christiane pelo nome de batismo e, ao perceber as reações ao redor, compreendeu imediatamente que jamais chamaria sua filha por outro nome que não Christiane. Comovida, ela completa dizendo que a filha era tão bonita na foto, mas ainda mais pessoalmente. Esse momento funciona como uma síntese do que talvez seja o documentário Filhas da Noite. É a memória da cultura travesti recifense ganhando luz e sendo registrada pelas próprias estrelas: Sharlene Esse, Raquel Simpson, Márcia Vogue, Christiane Falcão, Suelanny Tigresa e Paloma Pitt. É também uma contribuição valiosa ao repertório da memória artística popular brasileira, construída diretamente da noite, por meio das experiências de seis mulheres trans e travestis com mais de 50 anos.</p>
+
+      <p>Há uma história inteira acontecendo antes que essas mulheres cheguem aos seus depoimentos. São trajetórias que atravessam décadas de transformações na vida noturna pernambucana, de espaços que acolheram artistas, de apresentações, encontros, amores e putarias e também de dificuldades. A noite se traduz de diversas formas: é palco, trabalho, sustento, expressão e possibilidade. O filme recupera uma parte dessa história, intercalando as personagens, costurando a atração pelo globo de luz e seu brilho irrecusável e legitimando a importância dessas artistas no painel cultural brasileiro.</p>
+
+      <p>Lidar com a memória é lidar com o fragmento que elegemos como fio condutor da narrativa. E é fascinante acompanhar esse processo num ambiente de artistas, mulheres com personalidade, vaidade, muito humor, irreverência e disposição para ocupar a cena. A performance é muito presente, com fantasia, música, figurinos e bastidores. Henrique Arruda e Sylara Silvério costuram com fotos, imagens de arquivo e o depoimento das meninas a estrutura desse encontro. E particularmente gosto dos momentos em que nada acontece. A câmera está ali, há um intervalo entre uma fala e outra, um tempo de reflexão numa viagem de carro, um camarim que esbarra no silêncio e a direção permanece, sem corte. Na permissão ouro de que as protagonistas existam fora da obrigação de contar suas histórias.</p>
+
+      <p>Em uma sociedade que frequentemente interrompe violentamente as possibilidades de existência das pessoas trans e travestis, acompanhar mulheres que atravessaram tantos anos, construíram suas carreiras e continuam contando suas histórias tem um significado que ultrapassa a recuperação nostálgica de uma época. Não se trata apenas da lembrança do que viveram, mas do reconhecimento do direito de continuar vivendo e sendo reconhecidas no seu ofício. A noite é um ofício. E há memória por todas as frestas.</p>
+
+      <p>Filhas da Noite é um documento de valor cultural riquíssimo, mas que não fica restrito ao universo queer. Porque lida com o tempo de carreira de mulheres em cena, lida com repertório, com alegria, teatralidade, beleza e uma relação muito profissional com o entendimento de um espetáculo. Do parafuso que coordena a máquina do entretenimento, que elas conhecem profundamente. São protagonistas fora e dentro de cena. E cada uma contribui com suas dificuldades, seus desejos, conquistas, brincadeiras e disposição de continuar fazendo da vida um acontecimento. Elas já estavam lá, sem pedir licença, para construir suas trajetórias. Com toda a seriedade de quem atravessa o tempo no palco. E com a leveza de quem sabe permanecer.</p>
+    `
+  },
+
+  {
     id: "a-terra-do-meu-pai",
     dataPublicacao: "15/12/2026",
     ordemArquivo: -8,
@@ -2004,6 +2029,7 @@ const filmes = [
     diretor: "Matheus Farias, Enock Carvalho",
     ano: 2026,
     imagem: "imagens/a-margem-do-rio.jpg",
+    trailer: "https://www.youtube.com/embed/tF7owg2FVak",
     texto: `
       <p>É um mergulho em águas profundas e turvas. Exige aceitar alguns códigos, sobretudo na reta final, quando o filme parece romper com alguns signos e me faz repensar o quanto talvez eu estivesse preso ao universo realista que ele imprime tão bem.</p>
 
@@ -2742,7 +2768,7 @@ function cardFilme(filme){
 // Fonte única da seleção editorial usada na página inicial e na categoria DESTAQUE.
 const ordemDestaques = [
   "la-bola-negra",
-  "vicentina-pede-desculpas",
+  "a-margem-do-rio",
   "leviticus-ritual-de-sangue",
   "o-ser-querido",
   "amadeo-e-o-hipotetico-mundo-novo",
@@ -3492,7 +3518,7 @@ function abrirCritica(id, atualizarUrl = true){
   document.getElementById("critica-imagem").src = filme.imagem;
   document.getElementById("critica-imagem").alt = filme.titulo;
   const assinaturaCritica = filme.dataPublicacao
-    ? `Texto: Egídio La Pasta Junior | Publicado em ${filme.dataPublicacao}`
+    ? `<span class="assinatura-nome">Texto: Egídio La Pasta Junior</span><span class="assinatura-separador"> | </span><span class="assinatura-data">Publicado em ${filme.dataPublicacao}</span>`
     : "Texto: Egídio La Pasta Junior.";
   document.getElementById("critica-texto").innerHTML = filme.texto + `<p class="assinatura-autor">${assinaturaCritica}</p>`;
   const trailerContainer = document.getElementById("critica-trailer");
@@ -3744,5 +3770,17 @@ carregarPeloEndereco();
 }
 </style>
 
+
+<style id="assinatura-mobile-duas-linhas">
+@media(max-width:600px){
+  .assinatura-autor .assinatura-nome,
+  .assinatura-autor .assinatura-data{
+    display:block;
+  }
+  .assinatura-autor .assinatura-separador{
+    display:none;
+  }
+}
+</style>
 </body>
 </html>
