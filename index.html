@@ -1029,6 +1029,7 @@ footer{background-color:#050505 !important;background-image:linear-gradient(rgba
 <section id="categoria-origem" class="pagina">
   <h2 class="titulo-pagina" id="titulo-categoria-origem">FESTIVAL</h2>
   <div id="categoria-grid" class="grid-filmes"></div>
+  <div id="categoria-paginacao" class="arquivo-carregar-mais"></div>
 </section>
 
 
@@ -2994,6 +2995,45 @@ function identificarFestivaisFilme(filme){
   return encontrados;
 }
 
+const ITENS_POR_PAGINA_LISTAGEM = 10;
+let paginaCategoriaAtual = 1;
+let listaCategoriaAtual = [];
+
+
+function renderizarCategoria(){
+  const grid = document.getElementById("categoria-grid");
+  const pag = document.getElementById("categoria-paginacao");
+  if(!grid) return;
+
+  if(!listaCategoriaAtual.length){
+    grid.innerHTML = '<p class="subtitulo-pagina">Nenhum filme cadastrado nesta categoria.</p>';
+    if(pag) pag.innerHTML = "";
+    return;
+  }
+
+  const totalPaginas = Math.ceil(listaCategoriaAtual.length / ITENS_POR_PAGINA_LISTAGEM);
+  if(paginaCategoriaAtual > totalPaginas) paginaCategoriaAtual = totalPaginas;
+  if(paginaCategoriaAtual < 1) paginaCategoriaAtual = 1;
+
+  const inicio = (paginaCategoriaAtual - 1) * ITENS_POR_PAGINA_LISTAGEM;
+  const exibidos = listaCategoriaAtual.slice(inicio, inicio + ITENS_POR_PAGINA_LISTAGEM);
+  grid.innerHTML = exibidos.map(cardFilme).join("");
+
+  if(pag){
+    pag.innerHTML = totalPaginas > 1 ? `
+      ${paginaCategoriaAtual > 1 ? `<button type="button" class="botao" aria-label="Página anterior" onclick="mudarPaginaCategoria(${paginaCategoriaAtual - 1})">←</button>` : ""}
+      ${paginaCategoriaAtual < totalPaginas ? `<button type="button" class="botao" aria-label="Próxima página" onclick="mudarPaginaCategoria(${paginaCategoriaAtual + 1})">→</button>` : ""}
+    ` : "";
+  }
+}
+
+function mudarPaginaCategoria(novaPagina){
+  paginaCategoriaAtual = novaPagina;
+  renderizarCategoria();
+  const secao = document.getElementById("categoria-origem");
+  if(secao) secao.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
 function mostrarFestival(nomeFestival, atualizarUrl = true){
   fecharSubmenuFestivais();
   const menu = document.querySelector(".menu-festivais-dropdown");
@@ -3029,13 +3069,12 @@ function mostrarCategoria(origem, atualizarUrl = true){
     }, {once:true});
   }
   // DESTAQUE reproduz exatamente os dez filmes e a ordem de EM DESTAQUE da página inicial.
-  const resultados = origem === "DESTAQUE"
+  listaCategoriaAtual = origem === "DESTAQUE"
     ? ordemDestaques.map(id => filmes.find(filme => filme.id === id)).filter(Boolean)
     : filmes.filter(filme => filme.origem === origem || (Array.isArray(filme.categorias) && filme.categorias.includes(origem)));
+  paginaCategoriaAtual = 1;
   document.getElementById("titulo-categoria-origem").textContent = origem;
-  document.getElementById("categoria-grid").innerHTML = resultados.length
-    ? resultados.map(cardFilme).join("")
-    : '<p class="subtitulo-pagina">Nenhum filme cadastrado nesta categoria.</p>';
+  renderizarCategoria();
   mostrarPagina("categoria-origem", false);
   if(atualizarUrl){
     const url = new URL(window.location.href);
